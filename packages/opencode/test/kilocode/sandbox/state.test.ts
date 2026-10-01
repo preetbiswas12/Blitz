@@ -76,7 +76,8 @@ test("restores the session snapshot after a backend restart", async () => {
   } finally {
     await fs.rm(root, { recursive: true, force: true })
   }
-})
+  // kilocode_change start - two cold `bun -e` spawns each transpile the whole module graph, which overruns the 5s default
+}, 20000)
 
 posix("canonicalizes a symlinked policy state root", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "kilo-sandbox-state-link-"))
@@ -96,12 +97,13 @@ posix("canonicalizes a symlinked policy state root", async () => {
     })
     expect(result.exitCode, result.stderr.toString()).toBe(0)
     expect(result.stdout.toString().trim().split("\n").at(-1)).toBe(
-      path.join(await fs.realpath(target), "kilo-sandbox-policy"),
+      path.join(await fs.realpath(target), "legion-sandbox-policy"),
     )
   } finally {
     await fs.rm(root, { recursive: true, force: true })
   }
-})
+  // kilocode_change start - a cold `bun -e` spawn transpiles the whole module graph, which overruns the 5s default
+}, 20000)
 
 linux("reports configured network namespace availability", async () => {
   const root = await fs.mkdtemp(path.join(process.env.TMPDIR ?? "/tmp", "kilo-sandbox-status-"))
@@ -145,7 +147,8 @@ linux("reports configured network namespace availability", async () => {
   } finally {
     await fs.rm(root, { recursive: true, force: true })
   }
-})
+  // kilocode_change start - a cold `bun -e` spawn transpiles the whole module graph, which overruns the 5s default
+}, 20000)
 
 it.instance("snapshots the primary kilo config for the session lifetime", () =>
   Effect.acquireUseRelease(

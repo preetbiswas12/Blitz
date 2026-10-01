@@ -121,7 +121,7 @@ let cli = yargs(args) // kilocode_change
 
     await LegionCli.bootstrap() // kilocode_change - env tagging, telemetry init, legacy auth migration
 
-    const marker = path.join(Global.Path.data, "kilo.db")
+    const marker = Database.getChannelPath() // kilocode_change - follow the renamed database instead of hardcoding a file
     if (!(await Filesystem.exists(marker))) {
       const tty = process.stderr.isTTY
       process.stderr.write("Performing one time database migration, may take a few minutes..." + EOL)

@@ -11,6 +11,7 @@ import path from "path"
 import { readFileSync, readdirSync, existsSync } from "fs"
 import { Flag } from "@opencode-ai/core/flag/flag"
 import { InstallationChannel } from "@opencode-ai/core/installation/version"
+import { LegacyPath } from "@/kilocode/storage/legacy-path" // kilocode_change
 import { EffectBridge } from "@/effect/bridge"
 import { init } from "#db"
 import { Effect, Schema } from "effect"
@@ -29,13 +30,16 @@ const readRuntimeFlags = () =>
   Effect.runSync(RuntimeFlags.Service.useSync((flags) => flags).pipe(Effect.provide(RuntimeFlags.defaultLayer)))
 
 export function getChannelPath(flags: Pick<DatabaseFlags, "disableChannelDb"> = readRuntimeFlags()) {
+  // kilocode_change start - database renamed to match the legion data directory, old names migrated forward
+  const name = (base: string) => path.join(Global.Path.data, base)
   if (["latest", "beta", "prod"].includes(InstallationChannel) || flags.disableChannelDb)
-    return path.join(Global.Path.data, "kilo.db") // kilocode_change
+    return LegacyPath.file(name("legion.db"), [name("kilo.db")])
   const safe = InstallationChannel.replace(/[^a-zA-Z0-9._-]/g, "-")
-  const next = path.join(Global.Path.data, `kilo-${safe}.db`) // kilocode_change
-  const prev = path.join(Global.Path.data, `opencode-${safe}.db`) // kilocode_change
-  if (!existsSync(next) && existsSync(prev)) return prev // kilocode_change
-  return next // kilocode_change
+  return LegacyPath.file(name(`legion-${safe}.db`), [
+    name(`kilo-${safe}.db`),
+    name(`opencode-${safe}.db`),
+  ])
+  // kilocode_change end
 }
 
 export const getPath = (flags?: Pick<DatabaseFlags, "disableChannelDb">) => {

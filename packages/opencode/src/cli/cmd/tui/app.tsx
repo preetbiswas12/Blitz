@@ -335,8 +335,13 @@ function createTuiLifecycle(input: {
     exiting = true
     await cleanup()
     if (!input.renderer.isDestroyed) {
-      input.renderer.setTerminalTitle("")
+      // The native session rejects title writes before the renderer reaches a
+      // ready phase, which is a normal state during an early exit.
+      try {
+        input.renderer.setTerminalTitle("")
+      } catch {}
       input.renderer.destroy()
+      await input.renderer.closed.catch(() => {})
     }
     win32FlushInputBuffer()
     resetTerminalState() // kilocode_change
@@ -368,7 +373,10 @@ function createTuiLifecycle(input: {
     async fail(error) {
       exiting = true
       await cleanup().catch(() => {})
-      if (!input.renderer.isDestroyed) input.renderer.destroy()
+      if (!input.renderer.isDestroyed) {
+        input.renderer.destroy()
+        await input.renderer.closed.catch(() => {})
+      }
       win32FlushInputBuffer() // kilocode_change
       resetTerminalState() // kilocode_change
       completeExit()

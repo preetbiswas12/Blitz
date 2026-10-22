@@ -4,6 +4,7 @@ import { useSyncV2 } from "@tui/context/sync-v2"
 import { SplitBorder } from "@tui/component/border"
 import { Spinner } from "@tui/component/spinner"
 import { useTheme } from "@tui/context/theme"
+import { errorMessage } from "@/util/error"
 import { useLocal } from "@tui/context/local"
 import { reasoningSummary, useThinkingMode } from "@tui/context/thinking"
 import { useRenderer, useTerminalDimensions, type JSX } from "@opentui/solid"
@@ -347,7 +348,7 @@ function AssistantMessage(props: {
           borderColor={theme.error}
           flexShrink={0}
         >
-          <text fg={theme.textMuted}>{props.message.error}</text>
+          <text fg={theme.textMuted}>{errorMessage(props.message.error)}</text>
         </box>
       </Show>
       <Show when={props.last || final() || props.message.error}>

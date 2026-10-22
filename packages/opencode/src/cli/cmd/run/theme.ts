@@ -5,7 +5,7 @@
 // detects dark/light mode, builds a small system theme locally, and maps it to
 // the run footer + scrollback color model. Falls back to a hardcoded dark-mode
 // palette if detection fails.
-import { RGBA, SyntaxStyle, type CliRenderer, type ColorInput, type TerminalColors } from "@opentui/core"
+import { RGBA, SyntaxStyle, type CliRenderer, type ColorInput, type NativeResourceOwner, type TerminalColors } from "@opentui/core"
 import type { TuiThemeCurrent } from "@legion/plugin/tui"
 import type { EntryKind } from "./types"
 
@@ -180,7 +180,11 @@ function chroma(color: RGBA) {
   return Math.max(color.r, color.g, color.b) - Math.min(color.r, color.g, color.b)
 }
 
-function opaqueSyntaxStyle(style: SyntaxStyle | undefined, bg: RGBA): SyntaxStyle | undefined {
+function opaqueSyntaxStyle(
+  style: SyntaxStyle | undefined,
+  bg: RGBA,
+  owner: NativeResourceOwner,
+): SyntaxStyle | undefined {
   if (!style) {
     return undefined
   }
@@ -196,6 +200,7 @@ function opaqueSyntaxStyle(style: SyntaxStyle | undefined, bg: RGBA): SyntaxStyl
         },
       ]),
     ),
+    owner,
   )
 }
 
@@ -429,8 +434,8 @@ export function generateSystem(colors: TerminalColors, pick: "dark" | "light"): 
 }
 
 function splashTheme(theme: TuiThemeCurrent, indexed: RGBA[]): RunSplashTheme {
-  const left = RGBA.fromHex("#3b82f6")
-  const right = RGBA.fromHex("#60a5fa")
+  const left = theme.primary
+  const right = theme.secondary
   return {
     left,
     right,
@@ -442,10 +447,11 @@ function splashTheme(theme: TuiThemeCurrent, indexed: RGBA[]): RunSplashTheme {
 function map(
   theme: TuiThemeCurrent,
   splash: RunSplashTheme,
+  owner: NativeResourceOwner,
   syntax?: SyntaxStyle,
   subtleSyntax?: SyntaxStyle,
 ): RunTheme {
-  const opaqueSubtleSyntax = opaqueSyntaxStyle(subtleSyntax, theme.background)
+  const opaqueSubtleSyntax = opaqueSyntaxStyle(subtleSyntax, theme.background, owner)
   subtleSyntax?.destroy()
   const shade = fade(theme.backgroundMenu, theme.background, 0.12, 0.56, 0.72)
   const surface = fade(theme.backgroundMenu, theme.background, 0.18, 0.76, 0.9)
@@ -525,8 +531,8 @@ function tone(body: ColorInput, start?: ColorInput): Tone {
 }
 
 const fallbackSplashIndexed = Array.from({ length: 256 }, (_, index) => RGBA.fromIndex(index))
-const fallbackSplashLeft = RGBA.fromHex("#3b82f6")
-const fallbackSplashRight = RGBA.fromHex("#60a5fa")
+const fallbackSplashLeft = seed.highlight
+const fallbackSplashRight = seed.text
 
 export const RUN_THEME_FALLBACK: RunTheme = {
   background: RGBA.fromValues(0, 0, 0, 0),
@@ -591,8 +597,15 @@ export async function resolveRunTheme(renderer: CliRenderer): Promise<RunTheme> 
       ...theme,
       _hasSelectedListItemText: true,
     }
-    const syntax = shared.generateSyntax(syntaxTheme)
-    return map(theme, splashTheme(theme, indexed), syntax, shared.generateSubtleSyntax(syntaxTheme))
+    const owner = renderer.nativeScene
+    const syntax = shared.generateSyntax(syntaxTheme, owner)
+    return map(
+      theme,
+      splashTheme(theme, indexed),
+      owner,
+      syntax,
+      shared.generateSubtleSyntax(syntaxTheme, owner),
+    )
   } catch {
     return RUN_THEME_FALLBACK
   }

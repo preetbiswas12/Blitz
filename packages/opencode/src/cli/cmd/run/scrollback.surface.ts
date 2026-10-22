@@ -130,7 +130,7 @@ export class RunScrollbackStream {
               id,
               content: "",
               filetype: body.filetype,
-              syntaxStyle: entrySyntax(commit, this.theme),
+              syntaxStyle: entrySyntax(commit, this.theme, surface.renderContext.nativeScene),
               width: "100%",
               wrapMode: "word",
               drawUnstyledText: false,
@@ -141,7 +141,7 @@ export class RunScrollbackStream {
           : new MarkdownRenderable(surface.renderContext, {
               id,
               content: "",
-              syntaxStyle: entrySyntax(commit, this.theme),
+              syntaxStyle: entrySyntax(commit, this.theme, surface.renderContext.nativeScene),
               width: "100%",
               streaming: true,
               internalBlockMode: "top-level",

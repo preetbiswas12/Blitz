@@ -8,7 +8,7 @@ import { tmpdir } from "../../fixture/fixture"
 const custom = ["latest", "beta", "prod"].includes(InstallationChannel) ? test.skip : test
 
 describe("kilo channel database paths", () => {
-  custom("falls back to the old opencode channel database", async () => {
+  custom("migrates the old opencode channel database forward", async () => {
     await using dir = await tmpdir()
     const data = Global.Path.data
     ;(Global.Path as { data: string }).data = dir.path
@@ -16,9 +16,12 @@ describe("kilo channel database paths", () => {
     try {
       const safe = InstallationChannel.replace(/[^a-zA-Z0-9._-]/g, "-")
       const old = path.join(dir.path, `opencode-${safe}.db`)
+      const next = path.join(dir.path, `legion-${safe}.db`)
       await Bun.write(old, "")
 
-      expect(Database.getChannelPath({ disableChannelDb: false })).toBe(old)
+      expect(Database.getChannelPath({ disableChannelDb: false })).toBe(next)
+      expect(await Bun.file(next).exists()).toBe(true)
+      expect(await Bun.file(old).exists()).toBe(false)
     } finally {
       ;(Global.Path as { data: string }).data = data
     }

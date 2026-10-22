@@ -1675,7 +1675,7 @@ function AssistantMessage(props: { message: AssistantMessage; parts: Part[]; las
               customBorderChars={SplitBorder.customBorderChars}
               borderColor={theme.error}
             >
-              <text fg={theme.textMuted}>{props.message.error?.data.message}</text>
+              <text fg={theme.textMuted}>{errorMessage(props.message.error)}</text>
             </box>
           }
         />
@@ -1754,6 +1754,7 @@ function StepFinishPart(props: { last: boolean; part: StepFinishPart; message: A
 
 function ReasoningPart(props: { last: boolean; part: ReasoningPart; message: AssistantMessage }) {
   const { theme } = useTheme()
+  const renderer = useRenderer()
   const ctx = use()
   // Collapsed by default in hide mode: a single line throughout, so the
   // layout never shifts. Click to open the full markdown block, click to close.
@@ -1772,7 +1773,7 @@ function ReasoningPart(props: { last: boolean; part: ReasoningPart; message: Ass
     return end === undefined ? 0 : Math.max(0, end - props.part.time.start)
   })
   const summary = createMemo(() => reasoningSummary(content()))
-  const syntax = createMemo(() => generateSubtleSyntax(theme))
+  const syntax = createMemo(() => generateSubtleSyntax(theme, renderer.nativeScene))
 
   const toggle = () => {
     if (!inMinimal()) return

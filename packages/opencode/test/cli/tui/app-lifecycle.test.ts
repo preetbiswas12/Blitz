@@ -187,7 +187,7 @@ test("plugin, audio, and keymap cleanup run exactly once", async () => {
 async function startTui(options: { rejectTheme?: Error } = {}) {
   const tmp = await tmpdir()
   const restore = await isolateGlobalPaths(tmp.path)
-  const setup = await createTestRenderer({ width: 80, height: 24, useThread: false, maxFps: Number.POSITIVE_INFINITY })
+  const setup = await createTestRenderer({ width: 80, height: 24, maxFps: Number.POSITIVE_INFINITY })
   const theme = deferred<"dark" | "light" | null>()
   const waitForThemeMode = spyOn(setup.renderer, "waitForThemeMode").mockImplementation(() => {
     if (options.rejectTheme) return Promise.reject(options.rejectTheme)

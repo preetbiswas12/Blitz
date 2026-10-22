@@ -1,8 +1,17 @@
-import { expect, test } from "bun:test"
+import { afterAll, expect, test } from "bun:test"
 import { RGBA, type CliRenderer, type TerminalColors } from "@opentui/core"
+import { createTestRenderer } from "@opentui/core/testing"
 import { RUN_THEME_FALLBACK, generateSystem, resolveRunTheme, resolveTheme } from "@/cli/cmd/run/theme"
 
 const palette = ["#15161e", "#f7768e", "#9ece6a", "#e0af68", "#7aa2f7", "#bb9af7", "#7dcfff", "#c0caf5"] as const
+
+// The syntax styles are allocated against the renderer's native scene, so the
+// tests need a real renderer rather than a stub.
+const resources = await createTestRenderer({})
+afterAll(async () => {
+  resources.renderer.destroy()
+  await resources.renderer.closed
+})
 
 function terminalColors(input: Partial<TerminalColors> = {}): TerminalColors {
   return {
@@ -28,6 +37,7 @@ function renderer(
 ) {
   return {
     themeMode: input.themeMode,
+    nativeScene: resources.renderer.nativeScene,
     getPalette: async () => {
       if (input.fail) {
         throw new Error("boom")

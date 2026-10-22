@@ -1,4 +1,4 @@
-import { CliRenderEvents, SyntaxStyle, RGBA, type TerminalColors } from "@opentui/core"
+import { CliRenderEvents, SyntaxStyle, RGBA, type NativeResourceOwner, type TerminalColors } from "@opentui/core"
 import path from "path"
 import { createEffect, createMemo, onCleanup, onMount } from "solid-js"
 import { createSimpleContext } from "./helper"
@@ -29,6 +29,7 @@ import osakaJade from "./theme/osaka-jade.json" with { type: "json" }
 import onedark from "./theme/one-dark.json" with { type: "json" }
 import opencode from "./theme/opencode.json" with { type: "json" }
 import orng from "./theme/orng.json" with { type: "json" }
+import legionOg from "./theme/legion-og.json" with { type: "json" } // kilocode_change
 import lucentOrng from "./theme/lucent-orng.json" with { type: "json" }
 import palenight from "./theme/palenight.json" with { type: "json" }
 import rosepine from "./theme/rosepine.json" with { type: "json" }
@@ -117,6 +118,7 @@ export const DEFAULT_THEMES: Record<string, ThemeJson> = {
   ["osaka-jade"]: osakaJade,
   opencode,
   orng,
+  ["legion-og"]: legionOg, // kilocode_change
   ["lucent-orng"]: lucentOrng,
   palenight,
   rosepine,
@@ -173,7 +175,7 @@ const [store, setStore] = createStore<State>({
   themes: listThemes(),
   mode: "dark",
   lock: undefined,
-  active: "opencode",
+  active: "legion-og", // kilocode_change
   ready: false,
 })
 
@@ -338,8 +340,8 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
         }
         draft.mode = mode
         draft.lock = lock
-        const active = config.theme ?? kv.get("theme", "legion") // kilocode_change
-        draft.active = typeof active === "string" ? active : "legion" // kilocode_change
+        const active = config.theme ?? kv.get("theme", "legion-og") // kilocode_change
+        draft.active = typeof active === "string" ? active : "legion-og" // kilocode_change
         draft.ready = false
       }),
     )
@@ -358,7 +360,7 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
             syncThemes()
           })
           .catch(() => {
-            setStore("active", "legion") // kilocode_change
+            setStore("active", "legion-og") // kilocode_change
           }),
       ]).finally(() => {
         setStore("ready", true)
@@ -377,7 +379,7 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
             systemTheme = undefined
             syncThemes()
             if (store.active === "system") {
-              setStore("active", "legion") // kilocode_change
+              setStore("active", "legion-og") // kilocode_change
             }
             return
           }
@@ -388,7 +390,7 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
           systemTheme = undefined
           syncThemes()
           if (store.active === "system") {
-            setStore("active", "opencode")
+            setStore("active", "legion-og") // kilocode_change
           }
         })
     }
@@ -455,8 +457,8 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
       renderer.setBackgroundColor(values().background)
     })
 
-    const syntax = createMemo(() => generateSyntax(values()))
-    const subtleSyntax = createMemo(() => generateSubtleSyntax(values()))
+    const syntax = createMemo(() => generateSyntax(values(), renderer.nativeScene))
+    const subtleSyntax = createMemo(() => generateSubtleSyntax(values(), renderer.nativeScene))
 
     // kilocode_change - use empty object as proxy target; all reads go through the getter
     return {
@@ -739,11 +741,11 @@ function generateMutedTextColor(bg: RGBA, isDark: boolean): RGBA {
   return RGBA.fromInts(grayValue, grayValue, grayValue)
 }
 
-export function generateSyntax(theme: Theme) {
-  return SyntaxStyle.fromTheme(getSyntaxRules(theme))
+export function generateSyntax(theme: Theme, owner: NativeResourceOwner) {
+  return SyntaxStyle.fromTheme(getSyntaxRules(theme), owner)
 }
 
-export function generateSubtleSyntax(theme: Theme, overrides?: SyntaxStyleOverrides) {
+export function generateSubtleSyntax(theme: Theme, owner: NativeResourceOwner, overrides?: SyntaxStyleOverrides) {
   const rules = getSyntaxRules(theme)
   return SyntaxStyle.fromTheme(
     rules.map((rule) => {
@@ -766,6 +768,7 @@ export function generateSubtleSyntax(theme: Theme, overrides?: SyntaxStyleOverri
       }
       return rule
     }),
+    owner,
   )
 }
 

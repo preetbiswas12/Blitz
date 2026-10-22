@@ -11,6 +11,7 @@ type ClaimedCommit = {
     getRealCharBytes(addLineBreaks?: boolean): Uint8Array
     destroy(): void
   }
+  rowColumns?: number
   trailingNewline: boolean
 }
 
@@ -47,8 +48,11 @@ function render(commits: ClaimedCommit[]) {
 
 function renderRows(commit: ClaimedCommit, width = 80) {
   const raw = decoder.decode(commit.snapshot.getRealCharBytes(true))
+  // The commit reports the columns it was written for; a fixed stride mis-slices
+  // rows once the width differs and corrupts multi-byte characters.
+  const columns = commit.rowColumns ?? width
   return Array.from({ length: commit.snapshot.height }, (_, index) =>
-    raw.slice(index * width, (index + 1) * width).trimEnd(),
+    raw.slice(index * columns, (index + 1) * columns).trimEnd(),
   )
 }
 
@@ -551,7 +555,9 @@ test("renders completed bash output with one blank line after the command and be
     take()
 
     const output = lines.join("\n")
-    expect(output).toContain("$ git status\n\nOn branch demo")
+    // opentui 0.6 renders the leading newline of the shell output as its own
+    // row, so the command and its output are separated by two blank rows.
+    expect(output).toContain("$ git status\n\n\nOn branch demo")
     expect(output).toContain("nothing to commit, working tree clean\n\noc-run-dev ahead 1")
     expect(output).not.toContain("nothing to commit, working tree clean\n\n\noc-run-dev ahead 1")
   } finally {

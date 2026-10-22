@@ -14,6 +14,7 @@ import { useToast } from "@tui/ui/toast"
 import { isKiloError, showKiloErrorToast } from "@/kilocode/kilo-errors"
 import { registerKiloCommands } from "@/kilocode/kilo-commands"
 import { DialogProcessList } from "@/kilocode/cli/cmd/tui/component/dialog-process-list"
+import { DialogStats } from "@/kilocode/cli/cmd/tui/component/dialog-stats"
 import { useIndexingWarnings } from "@/kilocode/cli/cmd/tui/indexing-warning"
 import { KiloTerminalTitle } from "./terminal-title"
 import type { KiloTitleIcon } from "./title-icon"
@@ -195,6 +196,18 @@ export function init() {
   // Register auto-approve toggle
   useBindings(() => ({
     commands: [
+      {
+        namespace: "palette",
+        name: "stats.show",
+        title: "Usage statistics",
+        desc: "Show token usage, streak, and activity calendar",
+        category: "System",
+        slashName: "stats",
+        slashAliases: ["stat"],
+        run: () => {
+          dialog.replace(() => <DialogStats />)
+        },
+      },
       {
         namespace: "palette",
         name: "background_process.list",

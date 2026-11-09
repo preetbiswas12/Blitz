@@ -10,7 +10,7 @@ import { useBindings, useOpencodeModeStack } from "../keymap"
 
 export function Dialog(
   props: ParentProps<{
-    size?: "medium" | "large" | "xlarge"
+    size?: "medium" | "large" | "xlarge" | "fullscreen"
     onClose: () => void
   }>,
 ) {
@@ -20,6 +20,7 @@ export function Dialog(
 
   let dismiss = false
   const width = () => {
+    if (props.size === "fullscreen") return dimensions().width
     if (props.size === "xlarge") return 116
     if (props.size === "large") return 88
     return 60
@@ -53,9 +54,10 @@ export function Dialog(
           e.stopPropagation()
         }}
         width={width()}
-        maxWidth={dimensions().width - 2}
+        height={props.size === "fullscreen" ? dimensions().height : undefined}
+        maxWidth={props.size === "fullscreen" ? undefined : dimensions().width - 2}
         backgroundColor={theme.backgroundPanel}
-        paddingTop={1}
+        paddingTop={props.size === "fullscreen" ? 0 : 1}
       >
         {props.children}
       </box>
@@ -69,7 +71,7 @@ function init() {
       element: JSX.Element
       onClose?: () => void
     }[],
-    size: "medium" as "medium" | "large" | "xlarge",
+    size: "medium" as "medium" | "large" | "xlarge" | "fullscreen",
   })
 
   const renderer = useRenderer()
@@ -166,7 +168,7 @@ function init() {
     get size() {
       return store.size
     },
-    setSize(size: "medium" | "large" | "xlarge") {
+    setSize(size: "medium" | "large" | "xlarge" | "fullscreen") {
       setStore("size", size)
     },
   }

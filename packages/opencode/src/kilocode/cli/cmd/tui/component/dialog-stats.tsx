@@ -34,7 +34,7 @@ function statsNumber(value: number) {
 export function StatsPoster(props: { stats: Stats }) {
   const dimensions = useTerminalDimensions()
   const { theme } = useTheme()
-  const width = () => Math.max(12, Math.min(110, dimensions().width - 8))
+  const width = () => dimensions().width - 2
   const compact = () => dimensions().height < 38
 
   const tokens = createMemo(() => totalTokens(props.stats.tokens))
@@ -71,7 +71,7 @@ export function StatsPoster(props: { stats: Stats }) {
   ])
 
   return (
-    <box width={width()} flexDirection="column" alignItems="center" flexShrink={0} gap={compact() ? 1 : 2}>
+    <box width="100%" height="100%" flexDirection="column" alignItems="center" gap={compact() ? 1 : 2}>
       <box width="100%" flexDirection={width() < 44 ? "column" : "row"} justifyContent="space-between">
         <text fg={theme.text} attributes={TextAttributes.BOLD}>
           legion / stats
@@ -104,20 +104,28 @@ export function StatsPoster(props: { stats: Stats }) {
         </Show>
         <text fg={theme.textMuted}>TOKENS</text>
       </box>
-      <box alignItems="center">
-        <text fg={theme.textMuted}>
-          {"    " +
-            calendar()
-              .months.map((month) => (month.label.length <= month.span * 2 ? month.label : "").padEnd(month.span * 2))
-              .join("")}
-        </text>
+      <box flexDirection="column" width={4 + calendar().weeks.length * 2}>
+        <box flexDirection="row">
+          <text fg={theme.textMuted} width={4}>
+            {" "}
+          </text>
+          <For each={calendar().months}>
+            {(month) => (
+              <text fg={theme.textMuted} width={month.span * 2}>
+                {month.label.length <= month.span * 2 ? month.label : ""}
+              </text>
+            )}
+          </For>
+        </box>
         <For each={["M", "T", "W", "T", "F", "S", "S"]}>
           {(day, index) => (
             <box flexDirection="row" height={1}>
-              <text fg={theme.textMuted}>{day + "   "}</text>
+              <text fg={theme.textMuted} width={4}>
+                {day + "   "}
+              </text>
               <For each={calendar().weeks}>
                 {(week) => (
-                  <text fg={shades()[Math.max(0, week[index()].level)]} selectable={false}>
+                  <text fg={shades()[Math.max(0, week[index()].level)]} selectable={false} width={2}>
                     {week[index()].level < 0 ? "  " : week[index()].level === 0 ? "· " : "■ "}
                   </text>
                 )}
@@ -151,6 +159,7 @@ export function StatsPoster(props: { stats: Stats }) {
 
 export function DialogStats() {
   const dialog = useDialog()
+  dialog.setSize("fullscreen") // kilocode_change - full-page stats poster
   const [result] = createResource(async () => {
     const now = new Date()
     return Effect.runPromise(

@@ -85,6 +85,10 @@ jobs:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
 
+      # OIDC trusted publishing requires npm >= 11.5.1; Node 24 bundles 11.x but not always a new enough one
+      - name: Upgrade npm for trusted publishing
+        run: npm install -g npm@latest
+
       - name: Publish platform packages
         working-directory: packages/opencode
         run: |

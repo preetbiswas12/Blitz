@@ -17,7 +17,7 @@ export const GettingStartedNav: NavSection[] = [
         children: "Setup & Authentication",
       },
       {
-        href: "/getting-started/using-kilo-for-free",
+        href: "/getting-started/using-legion-for-free",
         children: "Using Legion for Free",
       },
       {

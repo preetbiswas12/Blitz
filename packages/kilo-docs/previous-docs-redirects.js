@@ -266,13 +266,7 @@ module.exports = [
 
   {
     source: "/docs/contributing/cline-to-kilo-migration",
-    destination: "/docs/contributing",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/model-provider-blocklist",
-    destination: "/docs/collaborate/enterprise/model-access-controls",
+    destination: "/docs/getting-started",
     basePath: false,
     permanent: true,
   },
@@ -890,110 +884,6 @@ module.exports = [
   },
 
   // ============================================
-  // CONTRIBUTING
-  // ============================================
-  {
-    source: "/docs/contributing/index",
-    destination: "/docs/contributing",
-    basePath: false,
-    permanent: true,
-  },
-
-  // ============================================
-  // CONTRIBUTING - Architecture
-  // ============================================
-  {
-    source: "/docs/contributing/architecture/index",
-    destination: "/docs/contributing/architecture",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/auto-model-tiers",
-    destination: "/docs/contributing/architecture/cloud-platform#kilocode",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/mcp-oauth-authorization",
-    destination: "/docs/contributing/architecture/cli-runtime#remote-mcp-oauth",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/organization-modes-library",
-    destination: "/docs/contributing/architecture/cli-runtime#config-precedence",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/track-repo-url",
-    destination: "/docs/contributing/architecture/cloud-platform#kilocode",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/voice-transcription",
-    destination: "/docs/contributing/architecture/vscode-extension#bundled-resources",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/per-message-feedback",
-    destination: "/docs/contributing/architecture/cloud-security#privacy-logging-and-retention",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/security-agent",
-    destination: "/docs/contributing/architecture/cloud-platform#security-agent",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/onboarding-engagement-improvements",
-    destination: "/docs/contributing/features/onboarding-improvements",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/features",
-    destination: "/docs/contributing/features",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/enterprise-mcp-controls",
-    destination: "/docs/contributing/features/enterprise-mcp-controls",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/onboarding-improvements",
-    destination: "/docs/contributing/features/onboarding-improvements",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/agent-observability",
-    destination: "/docs/contributing/features/agent-observability",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/benchmarking",
-    destination: "/docs/contributing/features/benchmarking",
-    basePath: false,
-    permanent: true,
-  },
-  {
-    source: "/docs/contributing/architecture/feature-template",
-    destination: "/docs/contributing/features/template",
-    basePath: false,
-    permanent: true,
-  },
-
-  // ============================================
   // PAGES TO CONDENSE (Redirects to parent pages)
   // ============================================
   {
@@ -1022,13 +912,13 @@ module.exports = [
   },
   {
     source: "/docs/advanced-usage/free-and-budget-models",
-    destination: "/docs/getting-started/using-kilo-for-free",
+    destination: "/docs/getting-started/using-legion-for-free",
     basePath: false,
     permanent: true,
   },
   {
     source: "/docs/code-with-ai/agents/free-and-budget-models",
-    destination: "/docs/getting-started/using-kilo-for-free",
+    destination: "/docs/getting-started/using-legion-for-free",
     basePath: false,
     permanent: true,
   },
@@ -1147,7 +1037,7 @@ module.exports = [
 
   {
     source: "/docs/contributing/architecture/vercel-ai-gateway",
-    destination: "/docs/contributing/features",
+    destination: "/docs/ai-providers/vercel-ai-gateway",
     basePath: false,
     permanent: true,
   },

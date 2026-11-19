@@ -1,22 +1,31 @@
 {
   "$schema": "https://app.kilo.ai/config.json",
-  // "enterprise": {
-  //   "url": "https://enterprise.dev.opencode.ai",
-  // },
   "provider": {
     "kilo": {
-      "options": {},
-    },
+      "options": {}
+    }
   },
   "permission": {
     "edit": {
-      "packages/opencode/migration/*": "deny",
-    },
+      "packages/opencode/migration/*": "deny"
+    }
   },
-  "mcp": {},
+  "mcp": {
+    "servers": {
+      "rea": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "rea-agents@latest",
+          "mcp"
+        ]
+      }
+    }
+  },
   "tools": {
     "github-triage": false,
-    "github-pr-search": false,
+    "github-pr-search": false
   },
-  "disabled_providers": [],
+  "disabled_providers": []
 }

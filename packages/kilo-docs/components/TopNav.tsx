@@ -31,18 +31,6 @@ const mainNavItems: NavItem[] = [
   { label: "Automate", href: "/automate" },
   { label: "Deploy & Secure", href: "/deploy-secure" },
   { label: "Legion Gateway", href: "/gateway" },
-  { label: "Contributing", href: "/contributing" },
-]
-
-const contributingItems: DropdownItem[] = [
-  { label: "Contributing Guide", href: "/contributing", description: "How to contribute to Legion Code" },
-  {
-    label: "Code of Conduct",
-    href: "https://github.com/Kilo-Org/kilocode?tab=coc-ov-file",
-    description: "Our community guidelines",
-  },
-  { label: "GitHub Repository", href: "https://github.com/Kilo-Org/", description: "View source and issues" },
-  { label: "Discord Community", href: "https://legion.ai/discord", description: "Join our community" },
 ]
 
 const helpItems: DropdownItem[] = [
@@ -330,13 +318,6 @@ export function TopNav({ onMobileMenuToggle, isMobileMenuOpen = false, showMobil
         </nav>
 
         <div className="dropdown-container">
-          <DropdownMenu
-            label="Contributing"
-            items={contributingItems}
-            isOpen={openDropdown === "contributing"}
-            onToggle={() => handleDropdownToggle("contributing")}
-            onClose={handleDropdownClose}
-          />
           <DropdownMenu
             label="Help"
             items={helpItems}

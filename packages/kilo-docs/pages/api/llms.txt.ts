@@ -106,7 +106,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     )
     sections.push("")
     const protocol = req.headers["x-forwarded-proto"] || "https"
-    const host = req.headers.host || "kilo.ai"
+    const host = req.headers.host || "legion.ai"
     const baseUrl = `${protocol}://${host}`
     const titleMap = buildTitleMap(markdownFiles, pagesDir)
 
@@ -122,7 +122,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       { title: "Collaborate", nav: Nav.CollaborateNav },
       { title: "Automate", nav: Nav.AutomateNav },
       { title: "Deploy & Secure", nav: Nav.DeploySecureNav },
-      { title: "Contributing", nav: Nav.ContributingNav },
       { title: "AI Providers", nav: Nav.AiProvidersNav },
       { title: "Gateway", nav: Nav.GatewayNav },
       { title: "Tools", nav: Nav.ToolsNav },

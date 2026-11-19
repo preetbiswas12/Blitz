@@ -17,3 +17,4 @@ All notable changes to Legion CLI are documented here. Format follows [Keep a Ch
 - Stats dialog width/height no longer cap at 110 columns or center in a small modal; it fills the whole terminal window.
 - Activity calendar month labels no longer drift out of alignment with calendar columns during layout or terminal resize.
 - Corrected `flex-start` alignment values for the OpenTUI box/scrollbox props in the stats dialog.
+- npm publish CI (`build-and-publish.yml`) now upgrades npm to a version compatible with OIDC trusted publishing, addressing `EOTP` failures from token-only auth in GitHub Actions. Publishing still requires configuring trusted publishers for the `@legioncli/*` packages on npmjs.com (or a valid publish token).

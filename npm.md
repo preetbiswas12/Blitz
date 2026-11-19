@@ -1,385 +1,64 @@
-# Publishing @legioncli to npm
+# Publishing Legion CLI to npm
 
-## Prerequisites
+Legion CLI is published as `@legioncli/cli` with platform-specific optional dependencies (`@legioncli/cli-darwin-arm64`, `@legioncli/cli-darwin-x64`, `@legioncli/cli-linux-arm64`, `@legioncli/cli-linux-x64`, `@legioncli/cli-win32-arm64`, `@legioncli/cli-win32-x64`).
 
-### 1. npm Account
-- Create an account at https://www.npmjs.com/signup
-- Verify your email address
-- Enable 2FA (recommended, required for `--provenance` flag)
+## Recommended: GitHub Actions (trusted publishing)
 
-### 2. npm Organization
-Since the package is scoped (`@legioncli`), you need to create an npm org:
-```bash
-npm org create legion
-```
-Or create it at https://www.npmjs.com/org/create
+Use the **Build and Publish** workflow (`.github/workflows/build-and-publish.yml`, `workflow_dispatch`) from the publishing repo.
 
-### 3. npm Login
-```bash
-npm login
-```
-Enter your npm username, password, and 2FA code when prompted.
+### One-time npm setup (per package)
 
-### 4. npm Token (for CI/CD)
-If publishing from GitHub Actions or a script:
-1. Go to https://www.npmjs.com/settings/tokens
-2. Create a new "Automation" token
-3. Store it as `NPM_TOKEN` in your environment or CI secrets
+For each of the 7 packages above, configure a trusted publisher on npmjs.com:
 
-## Build Process
+1. **Packages → (package) → Settings → Trusted Publisher → GitHub Actions**
+2. Organization/user: `preetbiswas12`
+3. Repository: `Blitz`
+4. Workflow filename: `build-and-publish.yml`
+5. Environment: leave blank
+6. **Allowed actions:** enable `npm publish` (configs created after Sep 3, 2026 default to stage-only)
 
-### Understanding the Build
+Notes:
+- A newly created trusted-publisher config must complete its first successful publish within 2 days or it expires.
+- Trusted publishing requires npm CLI ≥ 11.5.1 in the workflow; the workflow upgrades npm before publishing.
+- With trusted publishing, provenance is generated automatically for eligible publishes.
 
-Legion CLI compiles to a single Bun binary. The build process:
-1. Type-checks the codebase
-2. Bundles all dependencies into a single file
-3. Creates a self-contained executable
-4. Packages with npm metadata for distribution
+### Running a release
 
-### Build Commands
+1. Ensure the workflow file on the publishing repo includes the latest `.github/workflows/build-and-publish.yml` from this repo.
+2. Trigger **Actions → Build and Publish** and choose a bump (`patch`/`minor`/`major`) or an explicit version.
+3. The workflow builds all platforms, publishes each platform package, then publishes `@legioncli/cli`.
 
-#### Development Build
-```bash
-cd packages/opencode
+## Token-based publishing (fallback)
 
-# Run in development mode (no binary)
-bun run dev
+If you cannot use OIDC yet, publish with an npm token that is allowed to publish (e.g. a granular access token with publish rights for the `@legioncli` scope, or a classic automation token where permitted). In GitHub Actions this is read from the `NPM_TOKEN` secret.
 
-# Run with parameters
-bun run dev -- help
-bun run dev -- run "implement feature"
-```
+Limitations:
+- In npm 11+, non-interactive CI cannot satisfy an OTP challenge; an `EOTP` error means the provided credential is not valid for 2FA-bypass publishing in that context.
+- 2FA-bypass granular tokens are being restricted for direct publishing (see [npm docs](https://docs.npmjs.com/trusted-publishers) and [GitHub changelog](https://github.blog/changelog/2026-07-31-restricting-npm-bypass2fa-granular-access-tokens/)); migrate to trusted publishing.
 
-#### Production Build (Single Binary)
-```bash
-cd packages/opencode
-
-# Build single binary for current platform
-bun run script/build.ts --single --skip-install
-
-# The binary will be at:
-# dist/@legion/cli/bin/Legion (Linux/macOS)
-# dist/@legion/cli/bin/Legion.exe (Windows)
-```
-
-#### Check Binary Size
-```bash
-# After building
-du -h dist/*/*/bin/Legion
-```
-
-### Build Options
-
-| Option | Description |
-|---|---|
-| `--single` | Create single binary (default: multi-file) |
-| `--skip-install` | Skip dependency installation during build |
-| `--dev` | Development build with source maps |
-| `--production` | Production build, optimized |
-
-### Build Script Details
-
-The build script (`script/build.ts`) performs:
-
-1. **Dependency Resolution** - Installs production dependencies
-2. **TypeScript Compilation** - Compiles TypeScript to JavaScript
-3. **Bundling** - Uses Bun's bundler to create single file
-4. **Binary Creation** - Wraps bundle in executable
-5. **Version Injection** - Bakes version from package.json into binary
-6. **Platform Detection** - Creates appropriate binary for OS/arch
-
-## Packing for npm
-
-### Create npm Package
+## Local build and manual publish
 
 ```bash
 cd packages/opencode
-
-# Build the binary first
-bun run script/build.ts --single --skip-install
-
-# Create the npm package
-npm pack
-
-# This creates: legioncli-x.x.x.tgz
+bun run build
 ```
 
-### Package Structure
+Build artifacts are written under `packages/opencode/dist/` (one directory per `@legioncli/cli-*` platform package). The main `@legioncli/cli` package is assembled by the workflow; for a manual publish, mirror the packaging steps in `.github/workflows/build-and-publish.yml` (copy `bin/`, `script/postinstall.mjs`, license/readme, generate `package.json` with `optionalDependencies` pointing at the platform package versions).
 
-The npm package includes:
-```
-package/
-├── bin/
-│   └── Legion          # The CLI binary
-├── package.json        # npm metadata
-├── README.md           # Documentation
-└── LICENSE             # License file
-```
-
-### Verify Package Contents
+Publish order: platform packages first, then `@legioncli/cli`.
 
 ```bash
-# List contents of the tarball
-tar -tzf legioncli-*.tgz
-
-# Extract and inspect
-mkdir temp && tar -xzf legioncli-*.tgz -C temp
-ls -la temp/package/
-```
-
-## Publishing
-
-### Quick Publish (npm only)
-
-```bash
-cd packages/opencode
-
-# Verify package.json has correct name and version
-cat package.json | grep -E '"name"|"version"'
-
-# Build the CLI
-bun run script/build.ts --single --skip-install
-
-# Publish to npm
-npm publish --access public --provenance
-```
-
-### Publish with Tag
-
-```bash
-# Publish as latest (default)
+# from each dist/@legioncli/cli-*/ directory
 npm publish --access public
 
-# Publish as beta
-npm publish --access public --tag beta
-
-# Publish as next
-npm publish --access public --tag next
+# then from the assembled dist/@legioncli/cli directory
+npm publish --access public
 ```
 
-### Full Release (npm + GitHub + Homebrew)
+## User installation
 
 ```bash
-cd packages/opencode
-
-# Bump version in package.json first
-# Then run the full publish script
-GITHUB_TOKEN=your_token bun run script/publish.ts
+npm install -g @legioncli/cli
 ```
 
-### Publishing Workflow
-
-1. **Update Version**
-   ```bash
-   # Edit package.json
-   # Or use npm version
-   npm version patch  # 1.0.0 → 1.0.1
-   npm version minor  # 1.0.0 → 1.1.0
-   npm version major  # 1.0.0 → 2.0.0
-   ```
-
-2. **Create Changeset** (optional, for changelogs)
-   ```bash
-   bunx changeset add
-   ```
-
-3. **Build**
-   ```bash
-   bun run script/build.ts --single --skip-install
-   ```
-
-4. **Test**
-   ```bash
-   # Test the binary
-   ./dist/@legion/cli/bin/Legion --version
-   ./dist/@legion/cli/bin/Legion run "hello world"
-   ```
-
-5. **Publish**
-   ```bash
-   npm publish --access public --provenance
-   ```
-
-6. **Tag Release**
-   ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
-
-## Version Management
-
-### Semantic Versioning
-- `1.0.0` → `1.0.1` = Patch (bug fixes)
-- `1.0.0` → `1.1.0` = Minor (new features, backward compatible)
-- `1.0.0` → `2.0.0` = Major (breaking changes)
-
-### Auto-Update Behavior
-| User's Install Version | Latest Version | Behavior |
-|---|---|---|
-| 1.0.0 | 1.0.1 (patch) | Silent auto-upgrade (if autoupdate=true) |
-| 1.0.0 | 1.1.0 (minor) | Shows update dialog |
-| 1.0.0 | 2.0.0 (major) | Shows update dialog |
-| 1.0.0 | 1.0.0 | No notification |
-
-### Updating the Version
-Edit `packages/opencode/package.json`:
-```json
-{
-  "version": "1.1.0"
-}
-```
-
-The build script (`script/build.ts`) reads this version and bakes it into the binary as `KILO_VERSION`.
-
-## npm Registry Configuration
-
-The CLI checks for updates at:
-- **Registry**: `https://registry.npmjs.org`
-- **Package**: `@legioncli`
-- **URL**: `https://registry.npmjs.org/@legion%2fcli/latest`
-
-If users have a custom npm registry (e.g., enterprise), the CLI reads their `.npmrc` to resolve the correct registry URL.
-
-## User Installation
-
-### Install globally
-```bash
-npm install -g @legioncli
-```
-
-### Install specific version
-```bash
-npm install -g @legioncli@1.0.0
-```
-
-### Update manually
-```bash
-npm update -g @legioncli
-```
-
-Or use the built-in command:
-```bash
-legion upgrade
-```
-
-## Configuration Options
-
-Users can control auto-update behavior in their global config (`~/.legion/config.json`):
-
-```json
-{
-  "autoupdate": true
-}
-```
-
-| Value | Behavior |
-|---|---|
-| `true` (default) | Auto-upgrades patches silently, shows dialog for minor/major |
-| `false` | Disables all update checks |
-| `"notify"` | Only shows dialog, never auto-upgrades |
-
-Environment variables:
-| Variable | Effect |
-|---|---|
-| `KILO_DISABLE_AUTOUPDATE=1` | Disables all update checks |
-| `KILO_ALWAYS_NOTIFY_UPDATE=1` | Always shows update dialog (for testing) |
-
-## CI/CD Publishing
-
-### GitHub Actions
-
-```yaml
-# .github/workflows/publish.yml
-name: Publish
-on:
-  release:
-    types: [published]
-
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install
-      - run: cd packages/opencode && bun run script/build.ts --single --skip-install
-      - run: cd packages/opencode && npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-```
-
-### Publish from Script
-
-```bash
-#!/bin/bash
-# publish.sh
-
-set -e
-
-echo "Building..."
-cd packages/opencode
-bun run script/build.ts --single --skip-install
-
-echo "Testing..."
-./dist/@legion/cli/bin/Legion --version
-
-echo "Publishing..."
-npm publish --access public --provenance
-
-echo "Done!"
-```
-
-## Troubleshooting
-
-### "npm ERR 403 Forbidden"
-- Ensure you're logged in: `npm whoami`
-- Ensure the org `@legion` exists
-- Ensure you have publish permissions
-
-### "npm ERR 402 Payment Required"
-- Scoped packages require a paid plan for private packages
-- Use `--access public` for free public packages
-
-### Build Fails
-```bash
-# Clean and rebuild
-rm -rf dist
-rm -rf node_modules
-bun install
-bun run script/build.ts --single --skip-install
-```
-
-### Binary Too Large
-```bash
-# Check what's included
-bun run script/build.ts --analyze
-
-# Exclude debug info
-bun run script/build.ts --production
-```
-
-### Auto-update not showing
-- Check if installed via npm/yarn/pnpm/bun (only these support auto-update)
-- Check `autoupdate` config setting
-- Check environment variables
-- Verify the published version is newer than installed version
-
-### Version check failing silently
-- The CLI catches all errors during version check
-- Check network connectivity
-- Verify npm registry is accessible
-- Check if `.npmrc` has custom registry settings
-
-### Platform-Specific Issues
-
-#### Windows
-- Ensure `windowsHide: true` is set for subprocess calls
-- Test on clean Windows environment
-
-#### macOS
-- Test on both Intel and Apple Silicon
-- Consider code signing for distribution
-
-#### Linux
-- Test on multiple distributions
-- Consider AppImage for wider compatibility
+The installer resolves the matching platform package via `optionalDependencies` and exposes the `legion` (and `legioncli`) binaries.

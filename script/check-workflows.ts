@@ -27,34 +27,23 @@ const DIR = path.join(ROOT, ".github", "workflows")
 
 // Workflows we have deliberately accepted into CI. Sort alphabetically.
 const active = new Set([
-  "auto-docs.yml",
-  "beta.yml",
+  "build-and-publish.yml",
   "check-forbidden-strings.yml",
   "check-kilo-generated-artifacts.yml",
   "check-md-table-padding.yml",
   "check-opencode-annotations.yml",
   "check-org-member.yml",
-  "codeql-kotlin.yml",
   "codeql.yml",
   "containers.yml",
   "docs-build.yml",
   "docs-check-links.yml",
-  "generate.yml",
   "kilo-auto-close.yml",
   "nix-eval.yml",
   "nix-hashes.yml",
   "npm.yml",
-  "prepare-jetbrains-release.yml",
-  "publish-jetbrains.yml",
-  "publish.yml",
   "smoke-test.yml",
-  "source-check-links.yml",
-  "test-jetbrains.yml",
-  "test-vscode.yml",
   "test.yml",
   "typecheck.yml",
-  "visual-regression.yml",
-  "watch-opencode-releases.yml",
 ])
 
 // GitHub picks up both .yml and .yaml in .github/workflows/. We accept both so

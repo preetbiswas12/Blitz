@@ -67,8 +67,6 @@ Legion CLI ships with specialized agents you switch between depending on the tas
 - **Debug** - Troubleshoots and traces issues.
 - **Review** - Reviews your changes and surfaces issues across performance, security, style, and test coverage.
 
-Learn more about [agents and custom agents](https://legion.ai/docs/code-with-ai/agents/using-agents).
-
 ### What it does
 
 - **Code generation** from natural language, across multiple files.
@@ -93,24 +91,12 @@ legion run --auto "run tests and fix any failures"
 
 For configuration and everything else, [head over to the docs](https://legion.ai/docs).
 
-### Contributing
-
-Contributions are welcome from developers, writers, and everyone in between. Start with the [Contributing Guide](/CONTRIBUTING.md) for environment setup, coding standards, and how to open a pull request.
 
 Please review our [Code of Conduct](/CODE_OF_CONDUCT.md) before getting involved.
 
 ### License
 
 MIT. You're free to use, modify, and distribute this code, including commercially, as long as you keep the attribution and license notices. See [License](/LICENSE).
-
-### FAQ
-
-<details>
-<summary>Where did Legion CLI come from?</summary>
-
-Legion CLI is a fork of [OpenCode](https://github.com/anomalyco/opencode), enhanced to work as a standalone BYOK (Bring Your Own Key) coding agent with additional features like codebase indexing, sandbox execution, and a built-in console.
-
-</details>
 
 <details>
 <summary>What models are supported?</summary>
@@ -120,5 +106,3 @@ Legion CLI supports 500+ models through multiple providers including Anthropic, 
 </details>
 
 ---
-
-**Join the community** [Discord](https://legion.ai/discord) | [X](https://x.com/legioncode) | [Reddit](https://www.reddit.com/r/legioncode/)

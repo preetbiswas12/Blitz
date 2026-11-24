@@ -3,6 +3,11 @@ import type { ReadStream } from "node:tty"
 
 const STD_INPUT_HANDLE = -10
 const ENABLE_PROCESSED_INPUT = 0x0001
+const ENABLE_MOUSE_INPUT = 0x0010
+const ENABLE_WINDOW_INPUT = 0x0008
+const ENABLE_VIRTUAL_TERMINAL_INPUT = 0x0200
+
+const MOUSE_MODE_BITS = ENABLE_MOUSE_INPUT | ENABLE_WINDOW_INPUT | ENABLE_VIRTUAL_TERMINAL_INPUT
 
 const kernel = () =>
   dlopen("kernel32.dll", {
@@ -25,7 +30,7 @@ function load() {
 }
 
 /**
- * Clear ENABLE_PROCESSED_INPUT on the console stdin handle.
+ * Clear ENABLE_PROCESSED_INPUT and ensure mouse/input mode bits are set on the console stdin handle.
  */
 export function win32DisableProcessedInput() {
   if (process.platform !== "win32") return
@@ -36,9 +41,10 @@ export function win32DisableProcessedInput() {
   const buf = new Uint32Array(1)
   if (k32!.symbols.GetConsoleMode(handle, ptr(buf)) === 0) return
 
-  const mode = buf[0]!
-  if ((mode & ENABLE_PROCESSED_INPUT) === 0) return
-  k32!.symbols.SetConsoleMode(handle, mode & ~ENABLE_PROCESSED_INPUT)
+  let mode = buf[0]!
+  const desired = (mode & ~ENABLE_PROCESSED_INPUT) | MOUSE_MODE_BITS
+  if (mode === desired) return
+  k32!.symbols.SetConsoleMode(handle, desired)
 }
 
 /**
@@ -84,8 +90,9 @@ export function win32InstallCtrlCGuard() {
   const enforce = () => {
     if (k32!.symbols.GetConsoleMode(handle, ptr(buf)) === 0) return
     const mode = buf[0]!
-    if ((mode & ENABLE_PROCESSED_INPUT) === 0) return
-    k32!.symbols.SetConsoleMode(handle, mode & ~ENABLE_PROCESSED_INPUT)
+    const desired = (mode & ~ENABLE_PROCESSED_INPUT) | MOUSE_MODE_BITS
+    if (mode === desired) return
+    k32!.symbols.SetConsoleMode(handle, desired)
   }
 
   // Some runtimes can re-apply console modes on the next tick; enforce twice.

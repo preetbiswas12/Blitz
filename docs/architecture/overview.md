@@ -1,6 +1,6 @@
 # System Architecture
 
-Legion CLI is structured as a monorepo with the core engine in `packages/opencode/`. The system follows a modular architecture with clear separation of concerns.
+Legion CLI is structured as a monorepo with the core engine in `packages/legion/`. The system follows a modular architecture with clear separation of concerns.
 
 ## High-Level Flow
 

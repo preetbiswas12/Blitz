@@ -7,9 +7,9 @@
 // *Important*: make sure you add the debug workspace plugin first.
 // In `.kilo/kilo.jsonc` in the root of this project add: // kilocode_change
 //
-// "plugin": ["../packages/opencode/src/control-plane/dev/debug-workspace-plugin.ts"]
+// "plugin": ["../packages/legion/src/control-plane/dev/debug-workspace-plugin.ts"]
 //
-// Afterwards, run `./packages/opencode/script/run-workspace-server`
+// Afterwards, run `./packages/legion/script/run-workspace-server`
 
 import { stat } from "node:fs/promises"
 import { setTimeout as sleep } from "node:timers/promises"
@@ -104,3 +104,4 @@ while (true) {
 
   process.exit(result.code)
 }
+

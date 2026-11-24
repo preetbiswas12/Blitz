@@ -11,8 +11,8 @@ import { useSDK } from "@tui/context/sdk"
 import { useSync } from "@tui/context/sync"
 import { useDialog } from "@tui/ui/dialog"
 import { useToast } from "@tui/ui/toast"
-import { isKiloError, showKiloErrorToast } from "@/kilocode/kilo-errors"
-import { registerKiloCommands } from "@/kilocode/kilo-commands"
+import { isLegionError, showLegionErrorToast } from "@/kilocode/legion-errors"
+import { registerLegionCommands } from "@/kilocode/legion-commands"
 import { DialogProcessList } from "@/kilocode/cli/cmd/tui/component/dialog-process-list"
 import { DialogStats } from "@/kilocode/cli/cmd/tui/component/dialog-stats"
 import { useIndexingWarnings } from "@/kilocode/cli/cmd/tui/indexing-warning"
@@ -160,12 +160,12 @@ export function getTerminalTitle(input: {
 // ---------------------------------------------------------------------------
 
 /**
- * Intercepts Kilo-specific errors and shows a warning toast.
+ * Intercepts Legion-specific errors and shows a warning toast.
  * Returns `true` if the error was handled, `false` otherwise.
  */
 export function handleSessionError(error: unknown, toast: ReturnType<typeof useToast>): boolean {
-  if (error && typeof error === "object" && isKiloError(error as any)) {
-    showKiloErrorToast(error as any, toast)
+  if (error && typeof error === "object" && isLegionError(error as any)) {
+    showLegionErrorToast(error as any, toast)
     return true
   }
   return false
@@ -191,7 +191,7 @@ export function init() {
   useIndexingWarnings()
 
   // Register Kilo Gateway commands (profile, teams, remote, etc.)
-  registerKiloCommands(useSDK)
+  registerLegionCommands(useSDK)
 
   // Register auto-approve toggle
   useBindings(() => ({

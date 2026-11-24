@@ -4,7 +4,7 @@ import path from "node:path"
 const SOURCE_EXTS = new Set([".ts", ".tsx", ".js", ".jsx", ".yml", ".yaml", ".toml", ".sh", ".bash", ".zsh"])
 const FILES = new Map<string, string>()
 const SCOPES = [
-  "packages/opencode",
+  "packages/legion",
   "packages/extensions",
   "packages/ui",
   "packages/shared",
@@ -148,11 +148,11 @@ describe("hasMarker", () => {
 describe("isExempt", () => {
   const cases: Array<[string, boolean]> = [
     // exempt — "kilocode" in path
-    ["packages/opencode/src/kilocode/foo.ts", true],
-    ["packages/opencode/test/kilocode/bar.test.ts", true],
-    ["packages/opencode/src/some/kilocode/deep/path.ts", true],
-    ["packages/opencode/src/kilocode/deep/nested/file.tsx", true],
-    ["packages/opencode/src/kilo-sessions/session.ts", true],
+    ["packages/legion/src/kilocode/foo.ts", true],
+    ["packages/legion/test/kilocode/bar.test.ts", true],
+    ["packages/legion/src/some/kilocode/deep/path.ts", true],
+    ["packages/legion/src/kilocode/deep/nested/file.tsx", true],
+    ["packages/legion/src/kilo-sessions/session.ts", true],
     ["packages/kilo-ui/src/components/icon.tsx", true],
     ["packages/kilo-vscode/src/extension.ts", true],
     ["script/upstream/merge.ts", true],
@@ -160,26 +160,26 @@ describe("isExempt", () => {
     ["packages/script/tests/check-opencode-annotations.test.ts", true],
     [".github/workflows/check-opencode-annotations.yml", true],
     // exempt — "kilocode" in filename
-    ["packages/opencode/src/foo/kilocode.ts", true],
-    ["packages/opencode/src/bar/kilocode.test.ts", true],
-    ["packages/opencode/src/file.kilocode.ts", true],
+    ["packages/legion/src/foo/kilocode.ts", true],
+    ["packages/legion/src/bar/kilocode.test.ts", true],
+    ["packages/legion/src/file.kilocode.ts", true],
     // exempt — case-insensitive
-    ["packages/opencode/src/KiloCode/foo.ts", true],
-    ["packages/opencode/src/KILOCODE/bar.ts", true],
+    ["packages/legion/src/KiloCode/foo.ts", true],
+    ["packages/legion/src/KILOCODE/bar.ts", true],
     // NOT exempt
-    ["packages/opencode/src/index.ts", false],
-    ["packages/opencode/src/cli/cmd/tui/routes/home.tsx", false],
-    ["packages/opencode/src/cli/cmd/tui/routes/session/index.tsx", false],
-    ["packages/opencode/src/tool/registry.ts", false],
-    ["packages/opencode/src/config/config.ts", false],
-    ["packages/opencode/src/indexing/search-service.ts", false],
+    ["packages/legion/src/index.ts", false],
+    ["packages/legion/src/cli/cmd/tui/routes/home.tsx", false],
+    ["packages/legion/src/cli/cmd/tui/routes/session/index.tsx", false],
+    ["packages/legion/src/tool/registry.ts", false],
+    ["packages/legion/src/config/config.ts", false],
+    ["packages/legion/src/indexing/search-service.ts", false],
     ["packages/ui/src/components/icon.tsx", false],
     ["packages/extensions/zed/extension.toml", false],
     ["github/script/release", false],
     ["github/script/publish", false],
     ["script/changelog.ts", false],
     // kilocode_change is not the same as kilocode
-    ["packages/opencode/src/check-opencode-annotations.ts", false],
+    ["packages/legion/src/check-opencode-annotations.ts", false],
   ]
 
   test.each(cases)("%j → exempt=%j", (file, expected) => {
@@ -189,7 +189,7 @@ describe("isExempt", () => {
 
 describe("isChecked", () => {
   const cases: Array<[string, boolean]> = [
-    ["packages/opencode/src/index.ts", true],
+    ["packages/legion/src/index.ts", true],
     ["packages/ui/src/components/icon.tsx", true],
     ["sdks/vscode/src/extension.ts", false],
     ["packages/extensions/zed/extension.toml", true],
@@ -855,7 +855,7 @@ describe("checkLine — additional patterns", () => {
   }
 
   test("real-world dialog-status.tsx pattern — multiple inline blocks", () => {
-    // Based on actual file: packages/opencode/src/cli/cmd/tui/component/dialog-status.tsx
+    // Based on actual file: packages/legion/src/cli/cmd/tui/component/dialog-status.tsx
     const text = [
       "{/* kilocode_change start */}",
       "<KiloDialog>",

@@ -1,7 +1,7 @@
 /**
  * Contract tests for Kilo-specific fields on QuestionOption / QuestionInfo.
  *
- * packages/opencode/src/question/index.ts is a shared upstream file.
+ * packages/legion/src/question/index.ts is a shared upstream file.
  * Two Kilo additions to the Option schema have been silently dropped by
  * upstream merges more than once:
  *

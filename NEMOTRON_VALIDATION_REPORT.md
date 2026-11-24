@@ -12,7 +12,7 @@
 
 ## Detailed Change Log
 
-### File 1: `packages/opencode/src/provider/nemotron-thinking.ts` ✅
+### File 1: `packages/legion/src/provider/nemotron-thinking.ts` ✅
 **Type**: NEW MODULE
 **Purpose**: Core thinking output handler
 
@@ -46,7 +46,7 @@
 
 ---
 
-### File 2: `packages/opencode/src/session/llm/request.ts` ✅
+### File 2: `packages/legion/src/session/llm/request.ts` ✅
 **Type**: MODIFICATION
 **Lines Changed**: 3 locations (20, 93-98, 131-136)
 
@@ -76,7 +76,7 @@ if (NemotronThinking.isNemotron(input.model)) {
 
 ---
 
-### File 3: `packages/opencode/src/session/llm.ts` ✅
+### File 3: `packages/legion/src/session/llm.ts` ✅
 **Type**: MODIFICATION
 **Lines Changed**: 395-489 (comprehensive streaming pipeline redesign)
 
@@ -183,11 +183,11 @@ provider.options.headers["X-Enable-Thinking"] = "true"  // kilocode_change
 
 ## Test Suite Results
 
-### Unit Tests: `packages/opencode/test/provider/nemotron-thinking.test.ts`
+### Unit Tests: `packages/legion/test/provider/nemotron-thinking.test.ts`
 
 **Execution**:
 ```
-$ cd packages/opencode && bun test test/provider/nemotron-thinking.test.ts
+$ cd packages/legion && bun test test/provider/nemotron-thinking.test.ts
 ```
 
 **Results**:
@@ -225,7 +225,7 @@ $ cd packages/opencode && bun test test/provider/nemotron-thinking.test.ts
 ### Result: ✅ CLEAN - NO ERRORS IN MODIFIED FILES
 
 ```
-$ cd packages/opencode && bun run typecheck
+$ cd packages/legion && bun run typecheck
 ```
 
 **Verification Checks**:

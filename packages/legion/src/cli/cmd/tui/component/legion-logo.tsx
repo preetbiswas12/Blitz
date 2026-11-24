@@ -10,7 +10,7 @@ import { tui } from "../../../../kilocode/cli/logo"
 // ~ = shadow top only (▀ with fg=shadow)
 const SHADOW_MARKER = /[_^~]/
 
-export function KiloLogo() {
+export function LegionLogo() {
   const { theme } = useTheme()
   const blue = RGBA.fromHex("#3b82f6")
   const logo = tui()

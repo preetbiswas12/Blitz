@@ -76,9 +76,15 @@ opus-4-8.txt
 .kilocode/yarn.lock
 .kilocode/node_modules
 
+# Local Firebase / Google service configs (may contain API keys)
+google-services.json
+google-services.*.json
+**/google-services.json
+**/google-services.*.json
+
 # Test Artifacts
 packages/app/.artifacts/
-packages/opencode/.artifacts/
+packages/legion/.artifacts/
 
 # Legion local config
 .legion/

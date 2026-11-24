@@ -99,7 +99,11 @@ function withSlash(input: string) {
 function githubRemote(pathname: string) {
   const base = process.env.KILO_REPO_CLONE_GITHUB_BASE_URL
   if (!base) return `https://github.com/${pathname}.git`
-  return new URL(`${pathname}.git`, withSlash(base)).href
+  const url = new URL(`${pathname}.git`, withSlash(base))
+  if (url.protocol !== "https:" && url.protocol !== "ssh:") {
+    throw new Error(`Unsupported KILO_REPO_CLONE_GITHUB_BASE_URL protocol: ${url.protocol}`)
+  }
+  return url.href
 }
 
 function buildRemoteReference(input: { host: string; segments: string[]; remote?: string; protocol?: string }) {

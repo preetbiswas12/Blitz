@@ -6,7 +6,7 @@ on:
       - ".github/**"
       - "github/**"
       - "packages/extensions/**"
-      - "packages/opencode/**"
+      - "packages/legion/**"
       - "packages/script/**"
       - "packages/shared/**"
       - "packages/storybook/**"

@@ -7,7 +7,7 @@ export async function KilocodeAuthPlugin(_input: PluginInput): Promise<Hooks> {
           {
             type: "text" as const,
             key: "apiKey",
-            message: "Enter your Kilocode API key", // kilocode_change
+            message: "Enter your Legion API key", // kilocode_change
             placeholder: "e.g. kilo-...",
           },
         ]
@@ -17,7 +17,7 @@ export async function KilocodeAuthPlugin(_input: PluginInput): Promise<Hooks> {
           {
             type: "text" as const,
             key: "organizationId",
-            message: "Enter your Kilo Organization ID (optional)",
+            message: "Enter your Legion Organization ID (optional)",
             placeholder: "e.g. org_...",
           },
         ]

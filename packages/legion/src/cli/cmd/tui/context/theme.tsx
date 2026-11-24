@@ -434,7 +434,7 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
       process.off("SIGUSR2", refresh)
     })
 
-    // kilocode_change start - safe fallback to kilo import if store lookup fails
+    // kilocode_change start - safe fallback to the Legion import if store lookup fails
     const values = createMemo(() => {
       const active = store.themes[store.active]
       if (active) {

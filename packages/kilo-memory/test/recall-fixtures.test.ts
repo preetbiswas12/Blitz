@@ -32,7 +32,7 @@ describe("memory recall lexical fixtures", () => {
       await Memory.remember({
         root: t.root,
         key: "cli_tests",
-        text: "Run CLI tests from packages/opencode with bun test.",
+        text: "Run CLI tests from packages/legion with bun test.",
       })
 
       const result = await MemoryRecall.search({ root: t.root, query: "cli_tests" })
@@ -48,10 +48,10 @@ describe("memory recall lexical fixtures", () => {
       await Memory.remember({
         root: t.root,
         key: "cli_tests",
-        text: "Run CLI tests from packages/opencode with bun test.",
+        text: "Run CLI tests from packages/legion with bun test.",
       })
 
-      const result = await MemoryRecall.search({ root: t.root, query: "which packages/opencode command checks CLI?" })
+      const result = await MemoryRecall.search({ root: t.root, query: "which packages/legion command checks CLI?" })
 
       expect(result?.block).toContain("cli_tests")
     })
@@ -63,7 +63,7 @@ describe("memory recall lexical fixtures", () => {
       await Memory.remember({
         root: t.root,
         key: "cli_tests",
-        text: "Run CLI tests from packages/opencode with bun test.",
+        text: "Run CLI tests from packages/legion with bun test.",
       })
 
       const result = await MemoryRecall.search({ root: t.root, query: "execute verification suite" })
@@ -80,10 +80,10 @@ describe("memory recall lexical fixtures", () => {
         file: "environment.md",
         section: "Commands",
         key: "opencode_memory_tests",
-        text: "Run bun test ./test/kilocode/memory from packages/opencode.",
+        text: "Run bun test ./test/kilocode/memory from packages/legion.",
       })
 
-      const result = await MemoryRecall.search({ root: t.root, query: "bun packages/opencode memory" })
+      const result = await MemoryRecall.search({ root: t.root, query: "bun packages/legion memory" })
 
       expect(result?.hits[0]?.source).toBe("environment.md")
       expect(result?.block).toContain("opencode_memory_tests")
@@ -159,7 +159,7 @@ describe("memory recall lexical fixtures", () => {
       await Memory.remember({
         root: t.root,
         key: "cli_tests",
-        text: "Run CLI tests from packages/opencode with bun test.",
+        text: "Run CLI tests from packages/legion with bun test.",
       })
 
       const result = await MemoryRecall.search({ root: t.root, query: "zzzz ".repeat(2000), limit: 20 })

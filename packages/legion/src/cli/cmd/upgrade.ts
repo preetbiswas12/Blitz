@@ -6,7 +6,7 @@ import { InstallationVersion } from "@opencode-ai/core/installation/version"
 
 export const UpgradeCommand = {
   command: "upgrade [target]",
-  describe: "upgrade kilo to the latest or a specific version", // kilocode_change
+  describe: "upgrade legion to the latest or a specific version", // kilocode_change
   builder: (yargs: Argv) => {
     return yargs
       .positional("target", {
@@ -28,7 +28,7 @@ export const UpgradeCommand = {
     const detectedMethod = await Installation.method()
     const method = (args.method as Installation.Method) ?? detectedMethod
     if (method === "unknown") {
-      prompts.log.error(`kilo is installed to ${process.execPath} and may be managed by a package manager`) // kilocode_change
+      prompts.log.error(`legion is installed to ${process.execPath} and may be managed by a package manager`) // kilocode_change
       const install = await prompts.select({
         message: "Install anyways?",
         options: [

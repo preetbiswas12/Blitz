@@ -242,15 +242,15 @@ const PACKAGE_NAME_MAP: Record<string, string> = {
 // NOTE: When adding new Legion-specific workspace dependencies (packages starting with @legion/kilo-*),
 // add them here to prevent them from being removed during upstream merges
 const KILO_DEPENDENCIES: Record<string, Record<string, string>> = {
-  // packages/opencode/package.json needs these
-  "packages/opencode/package.json": {
+  // packages/legion/package.json needs these
+  "packages/legion/package.json": {
     "@legion/kilo-telemetry": "workspace:*",
   },
 }
 
 // Legion-specific bin entries to set on specific packages
 const KILO_BIN: Record<string, Record<string, string>> = {
-  "packages/opencode/package.json": {
+  "packages/legion/package.json": {
     kilo: "./bin/kilo",
     kilocode: "./bin/kilo",
   },
@@ -259,7 +259,7 @@ const KILO_BIN: Record<string, Record<string, string>> = {
 // Packages that should have their name transformed
 const TRANSFORM_PACKAGE_NAMES: Record<string, string> = {
   "package.json": "@legion/kilo",
-  "packages/opencode/package.json": "@legioncli",
+  "packages/legion/package.json": "@legioncli",
   "packages/plugin/package.json": "@legion/plugin",
   "packages/sdk/js/package.json": "@legion/sdk",
 }
@@ -269,7 +269,7 @@ const TRANSFORM_PACKAGE_NAMES: Record<string, string> = {
 // here gets re-applied from ours after taking theirs.
 const PRESERVE_SCRIPTS: Record<string, string[]> = {
   "package.json": ["extension", "changeset", "changeset:version", "dev-setup", "postinstall"],
-  "packages/opencode/package.json": ["test", "test:ci"],
+  "packages/legion/package.json": ["test", "test:ci"],
 }
 
 // Upstream-only scripts to delete per package.json. These reference packages
@@ -338,7 +338,7 @@ export function fixMetadata(
   ours: Record<string, unknown> | null,
   changes: string[],
 ): void {
-  if (path !== "packages/opencode/package.json") return
+  if (path !== "packages/legion/package.json") return
   if (!ours) return
   if (Array.isArray(ours.keywords) && JSON.stringify(pkg.keywords) !== JSON.stringify(ours.keywords)) {
     pkg.keywords = ours.keywords

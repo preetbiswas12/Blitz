@@ -182,7 +182,7 @@ describe("RecallSearch", () => {
           url: "file:///tmp/recall-search.ts",
           source: {
             type: "symbol",
-            path: "packages/opencode/src/kilocode/session/recall-search.ts",
+            path: "packages/legion/src/kilocode/session/recall-search.ts",
             name: "RecallSearch",
             kind: 12,
             range: { start: { line: 0, character: 0 }, end: { line: 1, character: 0 } },

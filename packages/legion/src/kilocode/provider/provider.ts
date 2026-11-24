@@ -1,6 +1,6 @@
 // kilocode_change - new file
 //
-// Kilo-specific provider logic extracted from packages/opencode/src/provider/provider.ts
+// Kilo-specific provider logic extracted from packages/legion/src/provider/provider.ts
 // to minimize merge conflicts with upstream opencode.
 //
 // This module exports patch functions and data that the upstream provider.ts

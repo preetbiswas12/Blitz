@@ -11,7 +11,7 @@ console.log("=== publishing ===\n")
 // version job on a separate runner whose workspace was discarded.
 {
   await $`bun install`
-  const paths = ["packages/opencode/CHANGELOG.md"]
+  const paths = ["packages/legion/CHANGELOG.md"]
   const before = new Map<string, string>()
   for (const p of paths) {
     before.set(
@@ -100,7 +100,7 @@ if (Script.release) {
 }
 
 console.log("\n=== cli ===\n")
-await import(`../packages/opencode/script/publish.ts`)
+await import(`../packages/legion/script/publish.ts`)
 
 console.log("\n=== sdk ===\n")
 await import(`../packages/sdk/js/script/publish.ts`)

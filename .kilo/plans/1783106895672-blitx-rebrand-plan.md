@@ -17,13 +17,13 @@ Rebrand "Kilo Code" → "Blitx", remove KiloClaw, and remove the Kilo Gateway (b
 ## Phase 1: Remove KiloClaw
 
 ### 1a. Delete TUI claw code
-Delete `packages/opencode/src/kilocode/claw/` directory (10 files):
+Delete `packages/legion/src/kilocode/claw/` directory (10 files):
 - `autocomplete.tsx`, `chat.tsx`, `client.ts`, `dialog-conversation-list.tsx`
 - `event-service-client.ts`, `hooks.ts`, `kilo-chat-client.ts`, `sidebar.tsx`
 - `types.ts`, `view.tsx`
 
 ### 1b. Delete claw-related components
-Delete these files in `packages/opencode/src/kilocode/components/`:
+Delete these files in `packages/legion/src/kilocode/components/`:
 - `dialog-claw-setup.tsx`
 - `dialog-claw-upgrade.tsx`
 
@@ -34,13 +34,13 @@ Delete `packages/kilo-vscode/webview-ui/kiloclaw/` directory (30+ files)
 Delete `packages/kilo-vscode/src/kiloclaw/` directory (contains `kilo-chat-client.ts`)
 
 ### 1e. Remove claw route references
-In `packages/opencode/src/cli/cmd/tui/context/route.tsx`: Remove the `"kiloclaw"` route type
-In `packages/opencode/src/cli/cmd/tui/app.tsx`: Remove `<Match when={route.data.type === "kiloclaw"}>` block
-In `packages/opencode/src/cli/cmd/tui/plugin/api.tsx`: Remove `kiloclaw` route check
-In `packages/opencode/src/kilocode/cli/cmd/tui/app.tsx`: Remove claw route handling
+In `packages/legion/src/cli/cmd/tui/context/route.tsx`: Remove the `"kiloclaw"` route type
+In `packages/legion/src/cli/cmd/tui/app.tsx`: Remove `<Match when={route.data.type === "kiloclaw"}>` block
+In `packages/legion/src/cli/cmd/tui/plugin/api.tsx`: Remove `kiloclaw` route check
+In `packages/legion/src/kilocode/cli/cmd/tui/app.tsx`: Remove claw route handling
 
 ### 1f. Remove claw slash command from kilo-commands.tsx
-In `packages/opencode/src/kilocode/kilo-commands.tsx`: Remove the `/kiloclaw` command entry and claw imports
+In `packages/legion/src/kilocode/kilo-commands.tsx`: Remove the `/kiloclaw` command entry and claw imports
 
 ### 1g. Remove claw-related types from VS Code webview
 In `packages/kilo-vscode/webview-ui/src/hooks/useSlashCommand.ts`: Remove `kiloclaw` entry
@@ -53,12 +53,12 @@ In `packages/kilo-vscode/webview-ui/src/hooks/useSlashCommand.ts`: Remove `kiloc
 Delete `packages/kilo-gateway/` directory entirely
 
 ### 2b. Remove gateway auth plugin
-In `packages/opencode/src/plugin/index.ts`:
+In `packages/legion/src/plugin/index.ts`:
 - Remove `import { KiloAuthPlugin } from "@blitxcode/kilo-gateway"`
 - Remove `KiloAuthPlugin` from plugin registration array
 
 ### 2c. Remove kilo provider
-In `packages/opencode/src/kilocode/provider/provider.ts`:
+In `packages/legion/src/kilocode/provider/provider.ts`:
 - Remove `import { createKilo, ... } from "@blitxcode/kilo-gateway"`
 - Remove `KILO_BUNDLED_PROVIDERS` export (or keep empty)
 - Remove `kilo` entry from custom loaders
@@ -67,72 +67,72 @@ In `packages/opencode/src/kilocode/provider/provider.ts`:
 - Keep `patchCustomLoaderResult` but remove kilo-related cases
 - Remove `patchKiloProviderPrivacy` (or make it no-op)
 
-In `packages/opencode/src/provider/models.ts`:
+In `packages/legion/src/provider/models.ts`:
 - Remove gateway imports (`AI_SDK_PROVIDERS`, `KILO_OPENROUTER_BASE`, `PROMPTS`)
 - Remove kilo provider creation from `get` function
 - Remove `delete providers.kilo` line
 - Remove allowed/disabled kilo checks
 - Remove org/auth/kilo-specific logic
 
-In `packages/opencode/src/config/provider.ts`:
+In `packages/legion/src/config/provider.ts`:
 - Remove `PROMPTS`, `AI_SDK_PROVIDERS` imports from `@blitxcode/kilo-gateway`
 
 ### 2d. Remove gateway HTTP API handlers
-In `packages/opencode/src/kilocode/server/httpapi/server.ts`:
+In `packages/legion/src/kilocode/server/httpapi/server.ts`:
 - Remove `kiloGatewayHandlers` import and registration
 
-Delete `packages/opencode/src/kilocode/server/httpapi/handlers/kilo-gateway.ts`
-Delete `packages/opencode/src/kilocode/server/httpapi/groups/kilo-gateway.ts`
+Delete `packages/legion/src/kilocode/server/httpapi/handlers/kilo-gateway.ts`
+Delete `packages/legion/src/kilocode/server/httpapi/groups/kilo-gateway.ts`
 
 ### 2e. Remove gateway from session/LLM layer
-In `packages/opencode/src/session/llm/request.ts`:
+In `packages/legion/src/session/llm/request.ts`:
 - Remove gateway imports
 - Remove `isKilo` checks
 
-In `packages/opencode/src/session/llm.ts`:
+In `packages/legion/src/session/llm.ts`:
 - Remove `isKilo` check
 
 ### 2f. Remove gateway from provider transform
-In `packages/opencode/src/provider/transform.ts`:
+In `packages/legion/src/provider/transform.ts`:
 - Remove `@blitxcode/kilo-gateway` case from switch statements and condition checks
 
 ### 2g. Remove gateway from model cache
-In `packages/opencode/src/provider/model-cache.ts`:
+In `packages/legion/src/provider/model-cache.ts`:
 - Remove `fetchKiloModels` import
 - Remove kilo-specific cache logic
 
 ### 2h. Remove gateway from session export
-In `packages/opencode/src/kilocode/session-export/eligibility.ts`:
+In `packages/legion/src/kilocode/session-export/eligibility.ts`:
 - Remove `@blitxcode/kilo-gateway` npm check
 
 ### 2i. Remove gateway from config
-In `packages/opencode/src/kilocode/config/config.ts`:
+In `packages/legion/src/kilocode/config/config.ts`:
 - Remove `fetchOrganizationModes` import and usage
 
 ### 2j. Remove gateway from indexing
-In `packages/opencode/src/kilocode/indexing.ts`:
+In `packages/legion/src/kilocode/indexing.ts`:
 - Remove `fetchKiloEmbeddingModelCatalog` import and usage
 
 ### 2k. Remove gateway from CLI setup
-In `packages/opencode/src/kilocode/cli/setup.ts`:
+In `packages/legion/src/kilocode/cli/setup.ts`:
 - Remove `migrateLegacyKiloAuth`, `ENV_FEATURE`, `ENV_VERSION` imports
 - Remove legacy auth migration
 
 ### 2l. Remove gateway commands
-In `packages/opencode/src/kilocode/kilo-commands.tsx`:
+In `packages/legion/src/kilocode/kilo-commands.tsx`:
 - Remove `/profile`, `/teams`, `/remote`, `/indexing` commands
 - Remove all gateway imports
 
 ### 2m. Remove gateway components
 Delete or gut these files:
-- `packages/opencode/src/kilocode/components/dialog-kilo-profile.tsx`
-- `packages/opencode/src/kilocode/components/dialog-kilo-team-select.tsx`
-- `packages/opencode/src/kilocode/components/dialog-kilo-organization.tsx`
-- `packages/opencode/src/kilocode/components/dialog-kilo-notifications.tsx`
-- `packages/opencode/src/kilocode/components/notification-banner.tsx`
-- `packages/opencode/src/kilocode/components/news.ts`
-- `packages/opencode/src/kilocode/components/kilo-news.tsx`
-- `packages/opencode/src/kilocode/components/indexing-dialog-state.ts`
+- `packages/legion/src/kilocode/components/dialog-kilo-profile.tsx`
+- `packages/legion/src/kilocode/components/dialog-kilo-team-select.tsx`
+- `packages/legion/src/kilocode/components/dialog-kilo-organization.tsx`
+- `packages/legion/src/kilocode/components/dialog-kilo-notifications.tsx`
+- `packages/legion/src/kilocode/components/notification-banner.tsx`
+- `packages/legion/src/kilocode/components/news.ts`
+- `packages/legion/src/kilocode/components/kilo-news.tsx`
+- `packages/legion/src/kilocode/components/indexing-dialog-state.ts`
 
 ### 2n. Remove gateway from VS Code extension
 - `packages/kilo-vscode/src/KiloProvider.ts`: Remove `fetchKiloEmbeddingModelCatalog` import
@@ -141,22 +141,22 @@ Delete or gut these files:
 - `packages/kilo-vscode/webview-ui/src/hooks/useSlashCommand.ts`: Remove gateway slash commands
 
 ### 2o. Remove gateway from sidebar footer
-In `packages/opencode/src/kilocode/plugins/sidebar-footer.tsx`:
+In `packages/legion/src/kilocode/plugins/sidebar-footer.tsx`:
 - Remove `KiloPassState` import
 
 ### 2p. Remove gateway from modes migrator
-In `packages/opencode/src/kilocode/modes-migrator.ts`:
+In `packages/legion/src/kilocode/modes-migrator.ts`:
 - Remove `OrganizationMode` import
 
 ### 2q. Remove gateway from kilo-sessions
-In `packages/opencode/src/kilo-sessions/kilo-sessions.ts`:
+In `packages/legion/src/kilo-sessions/kilo-sessions.ts`:
 - Remove `KILO_API_BASE` import and usage
 
 ### 2r. Remove gateway from profile command
-Delete `packages/opencode/src/kilocode/cli/cmd/profile.ts`
+Delete `packages/legion/src/kilocode/cli/cmd/profile.ts`
 
 ### 2s. Remove gateway from TUI init
-In `packages/opencode/src/kilocode/cli/cmd/tui/app.tsx`:
+In `packages/legion/src/kilocode/cli/cmd/tui/app.tsx`:
 - Remove `initializeTUIDependencies` import from gateway
 
 ---
@@ -164,8 +164,8 @@ In `packages/opencode/src/kilocode/cli/cmd/tui/app.tsx`:
 ## Phase 3: Rebrand Kilo → Blitx
 
 ### 3a. Package names
-- `packages/opencode/package.json`: `"name": "@blitxcode/cli"` → `"@blitxcode/cli"`
-- `packages/opencode/package.json`: `"bin"` entries `kilo`/`kilocode` → `blitx`
+- `packages/legion/package.json`: `"name": "@blitxcode/cli"` → `"@blitxcode/cli"`
+- `packages/legion/package.json`: `"bin"` entries `kilo`/`kilocode` → `blitx`
 - Root `package.json`: `"name": "@blitxcode/kilo"` → `"@blitxcode/blitx"`
 - All `@blitxcode/*` workspace deps → `@blitxcode/*`
 - `packages/kilo-vscode/package.json`: `"name": "kilo-code"` → `"blitx-code"`, publisher → `"blitxcode"`
@@ -174,21 +174,21 @@ In `packages/opencode/src/kilocode/cli/cmd/tui/app.tsx`:
 - All other `@blitxcode/*` package.json files
 
 ### 3b. CLI binary
-- `packages/opencode/bin/kilo` → rename to `packages/opencode/bin/blitx`
+- `packages/legion/bin/kilo` → rename to `packages/legion/bin/blitx`
 - Update shebang and references in build scripts
 
 ### 3c. Config paths
-In `packages/opencode/src/kilocode/paths.ts`:
+In `packages/legion/src/kilocode/paths.ts`:
 - `.kilocode` → `.blitxcode`, `.kilo` → `.blitx`
 - `~/.kilocode` → `~/.blitxcode`, `~/.kilo` → `~/.blitx`
 - `~/.config/kilo/` → `~/.config/blitx/`
 - `kilocode.kilo-code` VS Code storage → `blitxcode.blitx-code`
 
-In `packages/opencode/src/config/config.ts` and related config files:
+In `packages/legion/src/config/config.ts` and related config files:
 - Update all `.kilo`, `.kilocode`, `.opencode` references
 
 ### 3d. Constants and branding
-In `packages/opencode/src/kilocode/const.ts`:
+In `packages/legion/src/kilocode/const.ts`:
 - `"Kilo Code"` → `"Blitx"`, `"kilocode.ai"` → new domain or placeholder
 - `"User-Agent"` header → `"Blitx/<version>"`
 
@@ -226,7 +226,7 @@ In `translations/README.*.md`:
 - Replace `kilo.ai` URLs
 
 ### 3i. Storage paths
-In `packages/opencode/src/kilocode/paths.ts`:
+In `packages/legion/src/kilocode/paths.ts`:
 - Update `globalDirs()` to return `.blitxcode` and `.blitx`
 - Update VS Code global storage path
 
@@ -275,7 +275,7 @@ Run `bun install` to regenerate lockfile after package renames
 ## Validation
 
 1. `bun run typecheck` from root — must pass
-2. `bun test` from `packages/opencode/` — must pass
+2. `bun test` from `packages/legion/` — must pass
 3. `bun run lint` from root — must pass
 4. Grep for `kilo` (case-insensitive) in source files — remaining references should only be in:
    - Git history / changelogs

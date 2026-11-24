@@ -343,7 +343,7 @@ const HTML_SUCCESS = `<!doctype html>
   <body>
     <div class="container">
       <h1>Authorization Successful</h1>
-      <p>You can close this window and return to Kilocode.</p>
+      <p>You can close this window and return to Legion.</p>
     </div>
     <script>
       setTimeout(() => window.close(), 2000)

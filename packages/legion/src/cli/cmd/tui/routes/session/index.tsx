@@ -73,7 +73,7 @@ import { TodoItem } from "../../component/todo-item"
 import { DialogMessage } from "./dialog-message"
 import type { PromptInfo } from "../../component/prompt/history"
 import { DialogConfirm } from "@tui/ui/dialog-confirm"
-import { KiloErrorBlock } from "@/kilocode/components/kilo-error-display" // kilocode_change
+import { KiloErrorBlock } from "@/kilocode/components/legion-error-display" // kilocode_change
 import { DialogTimeline } from "./dialog-timeline"
 import { DialogForkFromTimeline } from "./dialog-fork-from-timeline"
 import { DialogSessionRename } from "../../component/dialog-session-rename"
@@ -1660,7 +1660,7 @@ function AssistantMessage(props: { message: AssistantMessage; parts: Part[]; las
           </text>
         </box>
       </Show>
-      {/* kilocode_change start - Kilo-specific error display */}
+      {/* kilocode_change start - Legion-specific error display */}
       <Show when={props.message.error && props.message.error.name !== "MessageAbortedError"}>
         <KiloErrorBlock
           error={props.message.error!}

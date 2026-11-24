@@ -215,10 +215,10 @@ describe("memory core package", () => {
       await Memory.apply({
         root: t.root,
         ops: [
-          { action: "add", key: "repo_tests", text: "Run CLI memory tests from packages/opencode." },
-          { action: "add", key: "repo_tests_copy", text: "Run CLI memory tests from packages/opencode." },
+          { action: "add", key: "repo_tests", text: "Run CLI memory tests from packages/legion." },
+          { action: "add", key: "repo_tests_copy", text: "Run CLI memory tests from packages/legion." },
           { action: "remove", query: "repo_tests" },
-          { action: "add", key: "repo_tests", text: "Run CLI memory tests from packages/opencode." },
+          { action: "add", key: "repo_tests", text: "Run CLI memory tests from packages/legion." },
         ],
       })
       await expect(
@@ -413,7 +413,7 @@ describe("memory core package", () => {
         file: "environment.md",
         section: "Commands",
         key: "cli_tests",
-        text: "Run CLI tests from packages/opencode with bun test.",
+        text: "Run CLI tests from packages/legion with bun test.",
       })
 
       const result = await Memory.recall({ root: t.root, query: "what command runs cli tests?" })
@@ -495,16 +495,16 @@ describe("memory core package", () => {
       await Memory.remember({
         root: t.root,
         key: "memory_tests",
-        text: "Run memory tests from packages/opencode with bun test ./test/kilocode/memory.",
+        text: "Run memory tests from packages/legion with bun test ./test/kilocode/memory.",
       })
       await Memory.recordSession({
         root: t.root,
         sessionID: "ses_memory_tests",
-        summary: "Discussed running memory tests from packages/opencode.",
+        summary: "Discussed running memory tests from packages/legion.",
         time: Date.UTC(2026, 0, 1),
       })
 
-      const result = await MemoryRecall.search({ root: t.root, query: "memory tests packages/opencode", limit: 5 })
+      const result = await MemoryRecall.search({ root: t.root, query: "memory tests packages/legion", limit: 5 })
 
       expect(result?.block).toContain("memory_tests")
       expect(result?.block).not.toContain("ses_memory_tests")
@@ -549,7 +549,7 @@ describe("memory core package", () => {
       await Memory.apply({
         root: t.root,
         ops: [
-          { action: "add", key: "pruebas_cli", text: "Ejecuta las pruebas CLI desde packages/opencode." },
+          { action: "add", key: "pruebas_cli", text: "Ejecuta las pruebas CLI desde packages/legion." },
           { action: "add", key: "memoire", text: "Les corrections de mémoire restent dans corrections.md." },
           { action: "add", key: "設定", text: "日本語の設定は packages/kilo-vscode に保存します。" },
         ],

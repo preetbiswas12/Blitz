@@ -36,7 +36,7 @@ Add to root `.gitignore`:
 
 ### Step 2: Code generation script
 
-Create `packages/opencode/script/generate-ponytail.ts` following `generate-ecc.ts` pattern.
+Create `packages/legion/script/generate-ponytail.ts` following `generate-ecc.ts` pattern.
 
 **Clone**: `git clone --depth 1 https://github.com/DietrichGebert/ponytail.git .tmp-ponytail`
 
@@ -169,7 +169,7 @@ ponytail: Schema.optional(
 
 ### Step 8: Add script to `package.json`
 
-In `packages/opencode/package.json`, add to `scripts`:
+In `packages/legion/package.json`, add to `scripts`:
 ```json
 "generate:ponytail": "bun run script/generate-ponytail.ts"
 ```
@@ -179,17 +179,17 @@ In `packages/opencode/package.json`, add to `scripts`:
 | File | Action | Description |
 |---|---|---|
 | `.gitignore` | EDIT | Add `.tmp-ecc` and `.tmp-ponytail` |
-| `packages/opencode/script/generate-ponytail.ts` | NEW | Code generator |
-| `packages/opencode/src/kilocode/ponytail/skills.ts` | NEW (generated) | 6 skills |
-| `packages/opencode/src/kilocode/ponytail/commands.ts` | NEW (generated) | 6 commands |
-| `packages/opencode/src/kilocode/ponytail/rules.ts` | NEW (generated) | Ruleset string |
-| `packages/opencode/src/kilocode/ponytail/index.ts` | NEW | Command helper |
-| `packages/opencode/src/kilocode/skills/builtin.ts` | EDIT | Add PONYTAIL_SKILLS spread |
-| `packages/opencode/src/command/index.ts` | EDIT | Register ponytail commands |
-| `packages/opencode/src/session/system.ts` | EDIT | Add ponytailRules() |
-| `packages/opencode/src/session/prompt.ts` | EDIT | Inject ponytail rules |
-| `packages/opencode/src/config/config.ts` | EDIT | Add ponytail config block |
-| `packages/opencode/package.json` | EDIT | Add generate:ponytail script |
+| `packages/legion/script/generate-ponytail.ts` | NEW | Code generator |
+| `packages/legion/src/kilocode/ponytail/skills.ts` | NEW (generated) | 6 skills |
+| `packages/legion/src/kilocode/ponytail/commands.ts` | NEW (generated) | 6 commands |
+| `packages/legion/src/kilocode/ponytail/rules.ts` | NEW (generated) | Ruleset string |
+| `packages/legion/src/kilocode/ponytail/index.ts` | NEW | Command helper |
+| `packages/legion/src/kilocode/skills/builtin.ts` | EDIT | Add PONYTAIL_SKILLS spread |
+| `packages/legion/src/command/index.ts` | EDIT | Register ponytail commands |
+| `packages/legion/src/session/system.ts` | EDIT | Add ponytailRules() |
+| `packages/legion/src/session/prompt.ts` | EDIT | Inject ponytail rules |
+| `packages/legion/src/config/config.ts` | EDIT | Add ponytail config block |
+| `packages/legion/package.json` | EDIT | Add generate:ponytail script |
 
 ## Mode Switching
 
@@ -204,9 +204,9 @@ This matches how ponytail works in Claude Code/Codex — the mode is a behaviora
 
 ## Validation
 
-1. `bun run script/generate-ponytail.ts` from `packages/opencode/`
+1. `bun run script/generate-ponytail.ts` from `packages/legion/`
 2. Verify generated files: `ls src/kilocode/ponytail/` → 4 files
-3. `bun run typecheck` from `packages/opencode/`
+3. `bun run typecheck` from `packages/legion/`
 4. Manual: launch `bun run dev`, type `/ponytail` → should register as command
 5. Manual: type `/ponytail-review` → should trigger review skill
 

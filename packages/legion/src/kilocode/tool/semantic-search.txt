@@ -20,7 +20,7 @@ Find code snippets by semantic meaning and return ranked matches with file paths
 - "User login and password hashing" → search for auth-related code by meaning
 - "Database connection pooling" → find conceptually similar implementations
 - "Session resume flow" → retrieve snippets involved in restoring session state
-- "Tool approval UI" with `path: "packages/opencode/src"` → combine a natural-language query with `path`
+- "Tool approval UI" with `path: "packages/legion/src"` → combine a natural-language query with `path`
 
 ## Constraints
 

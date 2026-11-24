@@ -263,7 +263,7 @@ function stamp(): string {
 }
 
 // Walk up from `start` until we find a directory containing
-// packages/opencode/package.json. Exported for test coverage.
+// packages/legion/package.json. Exported for test coverage.
 export async function findRepoFrom(start: string): Promise<string | undefined> {
   let dir = start
   while (true) {
@@ -301,8 +301,8 @@ export async function detectRepo(): Promise<string> {
   if (meta && !isBunfsPath(meta)) candidates.push(path.dirname(meta))
 
   // process.execPath points at the binary itself; walk up from its directory.
-  // For a local build it's <repo>/packages/opencode/dist/<target>/bin/kilo, so
-  // findRepoFrom eventually hits the repo's packages/opencode/package.json.
+  // For a local build it's <repo>/packages/legion/dist/<target>/bin/kilo, so
+  // findRepoFrom eventually hits the repo's packages/legion/package.json.
   if (process.execPath) candidates.push(path.dirname(process.execPath))
   candidates.push(process.cwd())
 

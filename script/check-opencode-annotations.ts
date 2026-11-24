@@ -20,8 +20,8 @@
  * Extensionless files with shebangs are treated as source files.
  *
  * Exempt paths (no markers needed — entirely Kilo-specific):
- *   - packages/opencode/src/kilocode/**
- *   - packages/opencode/test/kilocode/**
+ *   - packages/legion/src/kilocode/**
+ *   - packages/legion/test/kilocode/**
  *   - Any path containing "kilocode" in directory or filename
  *   - Any path with a directory starting with "kilo-" (e.g. kilo-sessions/)
  *   - script/upstream/**
@@ -35,7 +35,7 @@ import path from "node:path"
 const ROOT = path.resolve(import.meta.dir, "..")
 const SOURCE_EXTS = new Set([".ts", ".tsx", ".js", ".jsx", ".yml", ".yaml", ".toml", ".sh", ".bash", ".zsh"])
 const SCOPES = [
-  "packages/opencode",
+  "packages/legion",
   "packages/extensions",
   "packages/ui",
   "packages/shared",
@@ -277,8 +277,8 @@ console.error(
     "  // kilocode_change - new file",
     "",
     "Exempt paths (no markers needed):",
-    "  - packages/opencode/src/kilocode/**",
-    "  - packages/opencode/test/kilocode/**",
+    "  - packages/legion/src/kilocode/**",
+    "  - packages/legion/test/kilocode/**",
     "  - Any path containing 'kilocode' in the directory or filename",
     "  - Any directory starting with 'kilo-' (e.g. kilo-sessions/)",
     "  - script/upstream/**",

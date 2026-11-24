@@ -136,7 +136,7 @@ function rebrand(value: unknown): void {
     }
     ;(value as Record<string, unknown>)[key] = item
       .replaceAll("OpenCode", "legion")
-      .replaceAll("opencode.local", "kilo.local")
+      .replaceAll("opencode.local", "legion.local")
       .replaceAll("opencode serve", "kilo serve")
       .replaceAll("https://opencode.ai/", "https://legion.ai/")
   }

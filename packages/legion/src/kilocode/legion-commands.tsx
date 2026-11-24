@@ -8,6 +8,6 @@ type UseSDK = any
 /**
  * Register Kilo commands (currently empty after gateway removal)
  */
-export function registerKiloCommands(_useSDK: () => UseSDK) {
+export function registerLegionCommands(_useSDK: () => UseSDK) {
   // No gateway commands to register
 }

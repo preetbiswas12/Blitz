@@ -49,7 +49,6 @@ export const { use: useRoute, provider: RouteProvider } = createSimpleContext({
       back() {
         const target = previous ?? ({ type: "home" } as const)
         previous = undefined
-        console.log("navigate", target)
         setStore(target)
       },
       // kilocode_change end

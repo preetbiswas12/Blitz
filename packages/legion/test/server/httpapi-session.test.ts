@@ -761,7 +761,7 @@ describe("session HttpApi", () => {
 
         const query = new URLSearchParams({
           scope: "project",
-          path: "packages/opencode/src",
+          path: "packages/legion/src",
           directory: currentDir,
         })
         const headers = { "x-kilo-directory": test.directory }

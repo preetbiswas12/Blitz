@@ -62,7 +62,7 @@ if (await LegionCli.runner()) process.exit() // kilocode_change - run persistent
 
 function show(out: string) {
   const text = out.trimStart()
-  if (!text.startsWith("opencode ")) {
+  if (!text.startsWith("legion ")) {
     process.stderr.write(UI.logo() + EOL + EOL)
     process.stderr.write(text)
     return
@@ -112,7 +112,7 @@ let cli = yargs(args) // kilocode_change
     process.env.OPENCODE = "1"
     process.env.KILO_PID = String(process.pid)
 
-    Log.Default.info("opencode", {
+    Log.Default.info("legion", {
       version: InstallationVersion,
       args: process.argv.slice(2),
       process_role: processMetadata.processRole,

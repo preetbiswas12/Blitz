@@ -119,7 +119,7 @@ export const McpListCommand = effectCmd({
 
     if (servers.length === 0) {
       prompts.log.warn("No MCP servers configured")
-      prompts.outro("Add servers with: kilo mcp add") // kilocode_change
+      prompts.outro("Add servers with: legion mcp add") // kilocode_change
       return
     }
 
@@ -513,7 +513,7 @@ export const McpAddCommand = effectCmd({
       if (type === "local") {
         const command = await prompts.text({
           message: "Enter command to run",
-          placeholder: "e.g., kilo x @modelcontextprotocol/server-filesystem", // kilocode_change
+          placeholder: "e.g., legion x @modelcontextprotocol/server-filesystem", // kilocode_change
           validate: (x) => (x && x.length > 0 ? undefined : "Required"),
         })
         if (prompts.isCancel(command)) throw new UI.CancelledError()
@@ -697,7 +697,7 @@ export const McpDebugCommand = effectCmd({
             params: {
               protocolVersion: "2024-11-05",
               capabilities: {},
-              clientInfo: { name: "kilo-debug", version: InstallationVersion }, // kilocode_change
+              clientInfo: { name: "legion-debug", version: InstallationVersion }, // kilocode_change
             },
             id: 1,
           }),
@@ -740,7 +740,7 @@ export const McpDebugCommand = effectCmd({
 
           try {
             const client = new Client({
-              name: "kilo-debug", // kilocode_change
+              name: "legion-debug", // kilocode_change
               version: InstallationVersion,
             })
             await client.connect(transport)

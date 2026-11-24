@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="packages/opencode/home.png" alt="Legion CLI" width="700" />
+  <img src="packages/legion/home.png" alt="Legion CLI" width="700" />
   <h1 align="center">Legion CLI</h1>
   <p align="center">The open source AI coding agent for building with AI.</p>
 </p>

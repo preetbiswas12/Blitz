@@ -16,16 +16,16 @@ bun run dev -- run "implement feature"
 ## Production build
 
 ```bash
-cd packages/opencode
+cd packages/legion
 bun run build
 ```
 
-Build artifacts are written to `packages/opencode/dist/` as platform package directories (for example `dist/@legioncli/cli-linux-x64/`) containing the `legion` binary and bundled assets.
+Build artifacts are written to `packages/legion/dist/` as platform package directories (for example `dist/@legioncli/cli-linux-x64/`) containing the `legion` binary and bundled assets.
 
 For a single-platform local build:
 
 ```bash
-cd packages/opencode
+cd packages/legion
 bun run script/build.ts --single --skip-install
 ```
 
@@ -38,8 +38,8 @@ bun turbo typecheck
 # Lint (from repo root)
 bun run lint
 
-# Tests (from packages/opencode, not repo root)
-cd packages/opencode
+# Tests (from packages/legion, not repo root)
+cd packages/legion
 bun test
 
 # Single test
@@ -56,9 +56,9 @@ See [npm.md](../../npm.md) for publishing details and trusted-publisher setup.
 
 ```bash
 # Clean and rebuild
-rm -rf packages/opencode/dist
+rm -rf packages/legion/dist
 bun install
-cd packages/opencode && bun run build
+cd packages/legion && bun run build
 ```
 
 If a build or test fails, fix the introduced issue before considering the change ready. For targeted investigation, run package-level typecheck/tests for the area you changed.

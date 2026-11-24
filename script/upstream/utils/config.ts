@@ -77,7 +77,7 @@ export const defaultConfig: MergeConfig = {
     // Legion-specific command files
     ".opencode/command/commit.md",
     // Legion-specific publish scripts
-    "packages/opencode/script/publish-registries.ts",
+    "packages/legion/script/publish-registries.ts",
     // Generated OpenAPI spec - kept ours and regenerated post-merge via script/generate.ts
     "packages/sdk/openapi.json",
     // GitHub Action - Legion version is fully ported and complete
@@ -134,9 +134,9 @@ export const defaultConfig: MergeConfig = {
     "nix/desktop.nix",
     "nix/opencode.nix",
     // opencode CLI bin (Legion uses its own build output)
-    "packages/opencode/bin/opencode",
+    "packages/legion/bin/opencode",
     // Removed prompt file
-    "packages/opencode/src/session/prompt/build-switch.txt",
+    "packages/legion/src/session/prompt/build-switch.txt",
     // Vouch files (Legion doesn't use Vouch).
     // Upstream currently ships VOUCHED.td (typo extension). The glob covers both
     // the current .td file and any future .md rename without another merge breaking.
@@ -180,7 +180,7 @@ export const defaultConfig: MergeConfig = {
   ],
 
   // Script files with GitHub API references
-  scriptFiles: ["script/*.ts", "packages/opencode/script/*.ts"],
+  scriptFiles: ["script/*.ts", "packages/legion/script/*.ts"],
 
   // Extension files
   extensionFiles: ["packages/extensions/**/*"],
@@ -205,8 +205,8 @@ export const defaultConfig: MergeConfig = {
   ],
 
   kiloDirectories: [
-    "packages/opencode/src/kilocode",
-    "packages/opencode/test/kilocode",
+    "packages/legion/src/kilocode",
+    "packages/legion/test/kilocode",
     "packages/kilocode",
     "packages/kilo-telemetry",
     "packages/kilo-ui",

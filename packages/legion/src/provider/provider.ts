@@ -1929,7 +1929,7 @@ export const layer = Layer.effect(
         }
       }
 
-      // kilocode_change start - fall back to kilo's auto small model
+      // kilocode_change start - fall back to Legion's auto small model
       const LegionFallback = s.providers[ProviderID.make("legion")]
       if (LegionFallback?.models["kilo-auto/small"]) return LegionFallback.models["kilo-auto/small"]
       // kilocode_change end

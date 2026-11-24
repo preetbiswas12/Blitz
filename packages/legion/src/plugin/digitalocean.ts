@@ -109,7 +109,7 @@ const HTML_CALLBACK = `<!doctype html>
             return
           }
           titleEl.textContent = "Authorization Successful"
-          msgEl.textContent = "You can close this window and return to Kilo."
+          msgEl.textContent = "You can close this window and return to Legion."
           setTimeout(function () { window.close() }, 2000)
         } catch (e) {
           titleEl.textContent = "Authorization Failed"
@@ -349,7 +349,7 @@ export async function DigitalOceanAuthPlugin(input: PluginInput): Promise<Hooks>
             return {
               url,
               instructions:
-                "Sign in to DigitalOcean in your browser. Kilo will use your DigitalOcean API token directly for inference and load your Inference Routers. Re-run /connect to refresh routers later.", // kilocode_change
+                "Sign in to DigitalOcean in your browser. Legion will use your DigitalOcean API token directly for inference and load your Inference Routers. Re-run /connect to refresh routers later.", // kilocode_change
               method: "auto" as const,
               async callback() {
                 try {

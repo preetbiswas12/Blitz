@@ -106,11 +106,11 @@ describe("daemon manager", () => {
   })
 
   test("strips inherited cwd flags from daemon child command", () => {
-    expect(Daemon.clean(["--conditions=browser", "--cwd", "packages/opencode", "--inspect"])).toStrictEqual([
+    expect(Daemon.clean(["--conditions=browser", "--cwd", "packages/legion", "--inspect"])).toStrictEqual([
       "--conditions=browser",
       "--inspect",
     ])
-    expect(Daemon.clean(["--cwd=packages/opencode", "--conditions=browser"])).toStrictEqual(["--conditions=browser"])
+    expect(Daemon.clean(["--cwd=packages/legion", "--conditions=browser"])).toStrictEqual(["--conditions=browser"])
   })
 
   test("does not forward bundled bun entrypoints to the daemon child", () => {

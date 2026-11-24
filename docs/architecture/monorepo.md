@@ -20,7 +20,7 @@ kilocode/
 └── script/                # Build and code generation scripts
 ```
 
-## Core Package (`packages/opencode/`)
+## Core Package (`packages/legion/`)
 
 The main CLI engine containing:
 
@@ -65,7 +65,7 @@ dist/
 
 | Package | Name | Purpose |
 |---|---|---|
-| `packages/opencode/` | `@legion/cli` | Core CLI engine |
+| `packages/legion/` | `@legion/cli` | Core CLI engine |
 | `packages/sdk/js/` | `@legion/sdk` | Auto-generated TypeScript SDK |
 | `packages/kilo-vscode/` | `Legion-code` | VS Code extension |
 | `packages/kilocode/` | `@legion/kilocode` | Auth and provider routing |
@@ -84,7 +84,7 @@ bun run dev              # Run development server
 bun turbo typecheck      # Type-check all packages
 bun run lint             # Lint all packages
 
-# From packages/opencode/
+# From packages/legion/
 bun test                 # Run tests
 bun test ./path/to/test  # Run single test
 bun run typecheck        # Type-check CLI package
@@ -95,12 +95,12 @@ bun run typecheck        # Type-check CLI package
 Some packages are auto-generated:
 
 - `packages/sdk/js/` - Generated from server API spec
-- `packages/opencode/src/kilocode/elc/` - Generated from upstream skills
-- `packages/opencode/src/kilocode/context/` - Generated from upstream rules
+- `packages/legion/src/kilocode/elc/` - Generated from upstream skills
+- `packages/legion/src/kilocode/context/` - Generated from upstream rules
 
 Run generators:
 ```bash
-# From packages/opencode/
+# From packages/legion/
 bun run script/generate-ecc.ts      # Generate ELC skills
 bun run script/generate-ponytail.ts # Generate Context rules
 

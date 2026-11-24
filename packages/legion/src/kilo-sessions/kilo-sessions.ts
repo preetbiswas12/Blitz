@@ -375,14 +375,14 @@ export namespace LegionSessions {
     enabling = (async () => {
       const token = await kilocodeToken()
       if (!token) {
-        throw new Error("Unable to enable remote: no Kilo credentials found. Run `legion auth login`.")
+        throw new Error("Unable to enable remote: no Legion credentials found. Run `legion auth login`.")
       }
 
       const valid = await authValid(token)
       if (valid === false) {
-        throw new Error("Unable to enable remote: invalid or expired Kilo credentials. Run `legion auth login`.")
+        throw new Error("Unable to enable remote: invalid or expired Legion credentials. Run `legion auth login`.")
       }
-      if (valid === undefined) throw new Error("Unable to enable remote: failed to verify Kilo credentials.")
+      if (valid === undefined) throw new Error("Unable to enable remote: failed to verify Legion credentials.")
 
       const url = (process.env["LEGION_SESSION_INGEST_URL"] ?? "https://ingest.kilosessions.ai")
         .replace(/^https:\/\//, "wss://")
@@ -563,7 +563,7 @@ export namespace LegionSessions {
 
     const client = await getClient()
     if (!client) {
-      throw new Error("Unable to share session: no Kilo credentials found. Run `legion auth login`.")
+      throw new Error("Unable to share session: no Legion credentials found. Run `legion auth login`.")
     }
 
     const current = (await get(sessionId).catch(() => undefined)) ?? (await create(sessionId))
@@ -608,7 +608,7 @@ export namespace LegionSessions {
 
     const client = await getClient()
     if (!client) {
-      throw new Error("Unable to unshare session: no Kilo credentials found. Run `legion auth login`.")
+      throw new Error("Unable to unshare session: no Legion credentials found. Run `legion auth login`.")
     }
 
     log.info("unsharing", { sessionId })

@@ -1,7 +1,7 @@
 import { createMemo, Match, Switch, type JSX } from "solid-js"
 import { SplitBorder } from "@tui/component/border"
 import { useTheme } from "@tui/context/theme"
-import { parseKiloErrorCode, kiloErrorTitle, kiloErrorDescription } from "@/kilocode/kilo-errors"
+import { parseLegionErrorCode, legionErrorTitle, legionErrorDescription } from "@/kilocode/legion-errors"
 import type { AssistantMessage } from "@legion/sdk/v2"
 
 interface KiloErrorBlockProps {
@@ -13,17 +13,17 @@ export function KiloErrorBlock(props: KiloErrorBlockProps) {
   const { theme } = useTheme()
 
   const kiloErrorCode = createMemo(() => {
-    return parseKiloErrorCode(props.error)
+    return parseLegionErrorCode(props.error)
   })
 
   const title = createMemo(() => {
     const code = kiloErrorCode()
-    return code ? kiloErrorTitle(code) : undefined
+    return code ? legionErrorTitle(code) : undefined
   })
 
   const description = createMemo(() => {
     const code = kiloErrorCode()
-    return code ? kiloErrorDescription(code) : undefined
+    return code ? legionErrorDescription(code) : undefined
   })
 
   return (

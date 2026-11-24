@@ -34,7 +34,7 @@ describe("pty self-command", () => {
   test("forwards source entrypoints", () => {
     const cmd = KiloPtySelfCommand.command({
       argv: ["/tmp/bun", "/tmp/kilo/src/index.ts"],
-      execArgv: ["--conditions=browser", "--cwd", "packages/opencode"],
+      execArgv: ["--conditions=browser", "--cwd", "packages/legion"],
       execPath: "/tmp/bun",
       cwd: "/tmp/kilo",
     })

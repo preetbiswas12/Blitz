@@ -28,7 +28,7 @@ export function cliCommand(
 
 export const PrCommand = effectCmd({
   command: `${subcommand} <number>`, // kilocode_change
-  describe: "fetch and checkout a GitHub PR branch, then run kilo", // kilocode_change
+  describe: "fetch and checkout a GitHub PR branch, then run legion", // kilocode_change
   builder: (yargs) =>
     yargs.positional("number", {
       type: "number",
@@ -119,7 +119,7 @@ export const PrCommand = effectCmd({
 
     UI.println(`Successfully checked out PR #${prNumber} as branch '${localBranchName}'`)
     UI.println()
-    UI.println("Starting kilo...") // kilocode_change
+    UI.println("Starting legion...") // kilocode_change
     UI.println()
 
     const run = sessionId ? [...cli, "-s", sessionId] : cli // kilocode_change
@@ -134,6 +134,6 @@ export const PrCommand = effectCmd({
     )
     // Match legacy throw semantics — propagate as a defect so the top-level
     // index.ts catch handles it identically (exit 1, "Unexpected error" banner).
-    if (code !== 0) return yield* Effect.die(new Error(`kilo exited with code ${code}`)) // kilocode_change
+    if (code !== 0) return yield* Effect.die(new Error(`legion exited with code ${code}`)) // kilocode_change
   }),
 })

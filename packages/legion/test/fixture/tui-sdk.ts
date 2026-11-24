@@ -2,7 +2,7 @@ import type { GlobalEvent } from "@legion/sdk/v2"
 import type { EventSource } from "../../src/cli/cmd/tui/context/sdk"
 
 export const worktree = "/tmp/opencode"
-export const directory = `${worktree}/packages/opencode`
+export const directory = `${worktree}/packages/legion`
 
 export function json(data: unknown, init?: ResponseInit) {
   return new Response(JSON.stringify(data), {

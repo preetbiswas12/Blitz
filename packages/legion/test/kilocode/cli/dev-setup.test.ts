@@ -45,7 +45,7 @@ describe("findRepoFrom", () => {
 
   test("returns undefined when no sentinel is found up to filesystem root", async () => {
     await using tmp = await tmpdir()
-    // No packages/opencode/package.json anywhere under tmp, and the filesystem
+    // No packages/legion/package.json anywhere under tmp, and the filesystem
     // above tmp does not contain a kilocode repo at its own root.
     const found = await findRepoFrom(tmp.path)
     expect(found).toBeUndefined()

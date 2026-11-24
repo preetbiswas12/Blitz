@@ -39,11 +39,11 @@ Limitations:
 ## Local build and manual publish
 
 ```bash
-cd packages/opencode
+cd packages/legion
 bun run build
 ```
 
-Build artifacts are written under `packages/opencode/dist/` (one directory per `@legioncli/cli-*` platform package). The main `@legioncli/cli` package is assembled by the workflow; for a manual publish, mirror the packaging steps in `.github/workflows/build-and-publish.yml` (copy `bin/`, `script/postinstall.mjs`, license/readme, generate `package.json` with `optionalDependencies` pointing at the platform package versions).
+Build artifacts are written under `packages/legion/dist/` (one directory per `@legioncli/cli-*` platform package). The main `@legioncli/cli` package is assembled by the workflow; for a manual publish, mirror the packaging steps in `.github/workflows/build-and-publish.yml` (copy `bin/`, `script/postinstall.mjs`, license/readme, generate `package.json` with `optionalDependencies` pointing at the platform package versions).
 
 Publish order: platform packages first, then `@legioncli/cli`.
 

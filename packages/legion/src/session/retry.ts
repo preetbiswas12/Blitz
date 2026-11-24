@@ -1,7 +1,7 @@
 import type { NamedError } from "@opencode-ai/core/util/error"
 import { Cause, Clock, Duration, Effect, Schedule } from "effect"
 import { MessageV2 } from "./message-v2"
-import { isKiloError } from "@/kilocode/kilo-errors" // kilocode_change
+import { isLegionError } from "@/kilocode/legion-errors" // kilocode_change
 import { SessionNetwork } from "./network" // kilocode_change
 import { iife } from "@/util/iife"
 import { isRecord } from "@/util/record"
@@ -71,7 +71,7 @@ export function retryable(error: Err, _provider?: string): Retryable | undefined
   if (MessageV2.APIError.isInstance(error)) {
     const status = error.data.statusCode
     // kilocode_change start - Current Kilo errors require user action (login/signup), don't retry
-    if (isKiloError(error)) return undefined
+    if (isLegionError(error)) return undefined
     // kilocode_change end
 
     // 5xx errors are transient server failures and should always be retried,

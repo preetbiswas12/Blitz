@@ -950,7 +950,7 @@ export const GithubRunCommand = effectCmd({
       }
 
       async function chat(message: string, files: PromptFiles = []) {
-        console.log("Sending message to kilo...") // kilocode_change
+        console.log("Sending message to legion...") // kilocode_change
 
         return runLocalEffect(
           Effect.gen(function* () {

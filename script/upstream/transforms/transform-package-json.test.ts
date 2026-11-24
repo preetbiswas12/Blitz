@@ -13,11 +13,11 @@ test("fixScripts preserves Kilo-only root scripts from base", () => {
   const ours = {
     scripts: {
       "dev-setup": "kilo dev-setup",
-      postinstall: "bun run --cwd packages/opencode fix-node-pty && bun run script/setup-git.ts",
+      postinstall: "bun run --cwd packages/legion fix-node-pty && bun run script/setup-git.ts",
     },
   }
   const pkg: Record<string, unknown> = {
-    scripts: { postinstall: "bun run --cwd packages/opencode fix-node-pty" },
+    scripts: { postinstall: "bun run --cwd packages/legion fix-node-pty" },
   }
   const changes: string[] = []
   fixScripts(pkg, "package.json", ours, changes)
@@ -31,7 +31,7 @@ test("fixScripts preserves Kilo-only root scripts from base", () => {
 test("fixScripts removes upstream-only dead scripts from root", () => {
   const pkg: Record<string, unknown> = {
     scripts: {
-      dev: "bun run --cwd packages/opencode src/index.ts",
+      dev: "bun run --cwd packages/legion src/index.ts",
       "dev:desktop": "bun --cwd packages/desktop-electron dev",
       "dev:web": "bun --cwd packages/app dev",
       "dev:console": "ulimit -n 10240 2>/dev/null; bun run --cwd packages/console/app dev",
@@ -51,7 +51,7 @@ test("fixScripts preserves opencode test scripts", () => {
   const ours = { scripts: { test: "bun test", "test:ci": "bun test --ci" } }
   const pkg: Record<string, unknown> = { scripts: { test: "vitest" } }
   const changes: string[] = []
-  fixScripts(pkg, "packages/opencode/package.json", ours, changes)
+  fixScripts(pkg, "packages/legion/package.json", ours, changes)
   const scripts = pkg.scripts as Record<string, string>
   expect(scripts.test).toBe("bun test")
   expect(scripts["test:ci"]).toBe("bun test --ci")
@@ -95,7 +95,7 @@ test("fixMetadata preserves opencode publish metadata from base", () => {
   const ours = { keywords: ["cli", "kilo", "opencode"], private: false }
   const pkg: Record<string, unknown> = { keywords: ["opencode"], private: true }
   const changes: string[] = []
-  fixMetadata(pkg, "packages/opencode/package.json", ours, changes)
+  fixMetadata(pkg, "packages/legion/package.json", ours, changes)
   expect(pkg.keywords).toEqual(ours.keywords)
   expect(pkg.private).toBe(false)
   expect(changes).toContain("keywords: preserved from base")
@@ -172,7 +172,7 @@ test("fixPackageManager accepts upstream Bun upgrades", () => {
 test("fixPackageManager ignores nested package.json files", () => {
   const pkg: Record<string, unknown> = { packageManager: "bun@1.3.13" }
   const changes: string[] = []
-  fixPackageManager(pkg, "packages/opencode/package.json", { packageManager: "bun@1.3.14" }, changes)
+  fixPackageManager(pkg, "packages/legion/package.json", { packageManager: "bun@1.3.14" }, changes)
   expect(pkg.packageManager).toBe("bun@1.3.13")
   expect(changes).toEqual([])
 })

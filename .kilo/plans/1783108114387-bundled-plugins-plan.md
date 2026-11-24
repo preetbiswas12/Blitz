@@ -23,22 +23,22 @@ Copy ECC's 278+ `SKILL.md` files into Legion's source tree and register them as 
 
 | Action | Path |
 |---|---|
-| Create dir | `packages/opencode/src/kilocode/skills/ecc/` |
-| Copy | ECC `skills/*/SKILL.md` → `packages/opencode/src/kilocode/skills/ecc/*/SKILL.md` |
-| Modify | `packages/opencode/src/kilocode/skills/builtin.ts` — add ECC skills to `BUILTIN_SKILLS` array |
+| Create dir | `packages/legion/src/kilocode/skills/ecc/` |
+| Copy | ECC `skills/*/SKILL.md` → `packages/legion/src/kilocode/skills/ecc/*/SKILL.md` |
+| Modify | `packages/legion/src/kilocode/skills/builtin.ts` — add ECC skills to `BUILTIN_SKILLS` array |
 
 ### Implementation details
 
 1. Clone ECC repo to temp dir: `git clone https://github.com/affaan-m/ECC.git /tmp/ecc`
-2. Copy `skills/` directory contents into `packages/opencode/src/kilocode/skills/ecc/`
+2. Copy `skills/` directory contents into `packages/legion/src/kilocode/skills/ecc/`
 3. Modify `builtin.ts` to:
    - Import each ECC skill's SKILL.md content as a string (using Bun's `import.meta.glob` or static imports)
    - Register each as a `BuiltinSkill` with `location: "builtin"` and `source: "ecc"`
    - Gate behind a config flag: `ecc.skills: true` (default true)
-4. Ensure the skill tool (`packages/opencode/src/tool/skill.ts`) handles the new `ecc` source prefix
+4. Ensure the skill tool (`packages/legion/src/tool/skill.ts`) handles the new `ecc` source prefix
 
 ### Config addition
-Add to `Config.Info` in `packages/opencode/src/config/config.ts`:
+Add to `Config.Info` in `packages/legion/src/config/config.ts`:
 ```typescript
 ecc?: {
   skills?: boolean    // default: true
@@ -60,13 +60,13 @@ Copy ECC's 94+ command markdown files into Legion's command system.
 
 | Action | Path |
 |---|---|
-| Create dir | `packages/opencode/src/kilocode/commands/ecc/` |
-| Copy | ECC `commands/*.md` → `packages/opencode/src/kilocode/commands/ecc/*.md` |
-| Modify | `packages/opencode/src/command/index.ts` — load ECC commands from bundled directory |
+| Create dir | `packages/legion/src/kilocode/commands/ecc/` |
+| Copy | ECC `commands/*.md` → `packages/legion/src/kilocode/commands/ecc/*.md` |
+| Modify | `packages/legion/src/command/index.ts` — load ECC commands from bundled directory |
 
 ### Implementation details
 
-1. Copy all 94 ECC command `.md` files into `packages/opencode/src/kilocode/commands/ecc/`
+1. Copy all 94 ECC command `.md` files into `packages/legion/src/kilocode/commands/ecc/`
 2. Modify the `Command` service's `loadBuiltin` to also scan the `kilocode/commands/ecc/` directory
 3. Prefix ECC commands with `ecc:` namespace to avoid collisions (e.g., `/ecc:plan`, `/ecc:code-review`)
 4. Gate behind `ecc.commands` config flag
@@ -82,13 +82,13 @@ Copy ECC's 67 agent markdown files into Legion's agent system.
 
 | Action | Path |
 |---|---|
-| Create dir | `packages/opencode/src/kilocode/agents/ecc/` |
-| Copy | ECC `agents/*.md` → `packages/opencode/src/kilocode/agents/ecc/*.md` |
-| Modify | `packages/opencode/src/config/agent.ts` — load ECC agents from bundled directory |
+| Create dir | `packages/legion/src/kilocode/agents/ecc/` |
+| Copy | ECC `agents/*.md` → `packages/legion/src/kilocode/agents/ecc/*.md` |
+| Modify | `packages/legion/src/config/agent.ts` — load ECC agents from bundled directory |
 
 ### Implementation details
 
-1. Copy all 67 ECC agent `.md` files into `packages/opencode/src/kilocode/agents/ecc/`
+1. Copy all 67 ECC agent `.md` files into `packages/legion/src/kilocode/agents/ecc/`
 2. Modify agent loading to scan `kilocode/agents/ecc/` as a built-in source
 3. Prefix with `ecc:` namespace (e.g., `ecc:code-reviewer`, `ecc:security-reviewer`)
 4. Gate behind `ecc.agents` config flag
@@ -104,14 +104,14 @@ Copy ECC's 21 language rule sets and inject them into the system prompt.
 
 | Action | Path |
 |---|---|
-| Create dir | `packages/opencode/src/kilocode/rules/ecc/` |
-| Copy | ECC `rules/` → `packages/opencode/src/kilocode/rules/ecc/` |
-| Modify | `packages/opencode/src/session/system.ts` — add `eccRules()` method |
-| Modify | `packages/opencode/src/session/llm/request.ts` — inject ECC rules into system prompt |
+| Create dir | `packages/legion/src/kilocode/rules/ecc/` |
+| Copy | ECC `rules/` → `packages/legion/src/kilocode/rules/ecc/` |
+| Modify | `packages/legion/src/session/system.ts` — add `eccRules()` method |
+| Modify | `packages/legion/src/session/llm/request.ts` — inject ECC rules into system prompt |
 
 ### Implementation details
 
-1. Copy ECC's `rules/` directory (common + 21 language dirs) into `packages/opencode/src/kilocode/rules/ecc/`
+1. Copy ECC's `rules/` directory (common + 21 language dirs) into `packages/legion/src/kilocode/rules/ecc/`
 2. Add `SystemPrompt.eccRules(model)` method that:
    - Always includes `rules/common/` (8 universal principle files)
    - Detects project language from file extensions in CWD
@@ -147,10 +147,10 @@ Rewrite ECC's 20+ Node.js hook scripts as native Legion hooks using the `Hooks` 
 
 | Action | Path |
 |---|---|
-| Create | `packages/opencode/src/kilocode/plugins/ecc-hooks.ts` — main ECC hooks plugin |
-| Create | `packages/opencode/src/kilocode/plugins/ecc-hooks/` — individual hook modules |
-| Modify | `packages/opencode/src/kilocode/config/default-plugins.ts` — register ECC hooks plugin |
-| Modify | `packages/opencode/src/plugin/index.ts` — add ECC hooks to built-in plugins |
+| Create | `packages/legion/src/kilocode/plugins/ecc-hooks.ts` — main ECC hooks plugin |
+| Create | `packages/legion/src/kilocode/plugins/ecc-hooks/` — individual hook modules |
+| Modify | `packages/legion/src/kilocode/config/default-plugins.ts` — register ECC hooks plugin |
+| Modify | `packages/legion/src/plugin/index.ts` — add ECC hooks to built-in plugins |
 
 ### Implementation details
 
@@ -218,9 +218,9 @@ export class LegionBackend implements CLIBackend {
 
 | Action | Path |
 |---|---|
-| Modify | `packages/opencode/src/config/config.ts` — add `ecc` config block |
-| Modify | `packages/opencode/src/config/config.ts` — add JSON Schema for `ecc` |
-| Create | `packages/opencode/src/kilocode/skills/ecc-overview.md` — meta-skill explaining ECC |
+| Modify | `packages/legion/src/config/config.ts` — add `ecc` config block |
+| Modify | `packages/legion/src/config/config.ts` — add JSON Schema for `ecc` |
+| Create | `packages/legion/src/kilocode/skills/ecc-overview.md` — meta-skill explaining ECC |
 
 ### Config schema
 

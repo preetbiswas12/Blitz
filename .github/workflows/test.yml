@@ -120,7 +120,7 @@ jobs:
       - name: Build Linux sandbox helper
         if: matrix.settings.run && runner.os == 'Linux'
         run: |
-          bun packages/opencode/script/kilocode/bubblewrap.ts --arch x64 --output "$RUNNER_TEMP/bwrap"
+          bun packages/legion/script/kilocode/bubblewrap.ts --arch x64 --output "$RUNNER_TEMP/bwrap"
           echo "KILO_BWRAP_PATH=$RUNNER_TEMP/bwrap" >> "$GITHUB_ENV"
       # kilocode_change end
       - name: Configure git identity
@@ -149,7 +149,7 @@ jobs:
       # kilocode_change start
       - name: Run HttpApi exerciser gates
         if: matrix.settings.run && runner.os == 'Linux'
-        working-directory: packages/opencode
+        working-directory: packages/legion
         run: bun run test:httpapi
       # kilocode_change end
 

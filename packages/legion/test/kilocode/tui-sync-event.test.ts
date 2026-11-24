@@ -79,7 +79,7 @@ describe("TUI sync event wire format", () => {
 
     try {
       emit({
-        directory: "/tmp/opencode/packages/opencode",
+        directory: "/tmp/opencode/packages/legion",
         project: "proj_test",
         payload: {
           type: "background_process.updated",
@@ -137,21 +137,21 @@ describe("TUI sync event wire format", () => {
 
     try {
       emit({
-        directory: "/tmp/opencode/packages/opencode",
+        directory: "/tmp/opencode/packages/legion",
         project: "proj_test",
         payload: {
           type: "background_process.updated",
-          properties: { info: processInfo(id, child, "parent", 1), scope: "/tmp/opencode/packages/opencode" },
+          properties: { info: processInfo(id, child, "parent", 1), scope: "/tmp/opencode/packages/legion" },
         },
       } as unknown as GlobalEvent)
       await wait(() => sync.data.background_process[child]?.some((item) => item.id === id))
 
       emit({
-        directory: "/tmp/opencode/packages/opencode",
+        directory: "/tmp/opencode/packages/legion",
         project: "proj_test",
         payload: {
           type: "background_process.updated",
-          properties: { info: processInfo(id, parent, "session", 2), scope: "/tmp/opencode/packages/opencode" },
+          properties: { info: processInfo(id, parent, "session", 2), scope: "/tmp/opencode/packages/legion" },
         },
       } as unknown as GlobalEvent)
       await wait(() => sync.data.background_process[parent]?.some((item) => item.id === id))
@@ -187,11 +187,11 @@ describe("TUI sync event wire format", () => {
       const bootstrap = sync.bootstrap()
       await wait(() => requests === 2)
       emit({
-        directory: "/tmp/opencode/packages/opencode",
+        directory: "/tmp/opencode/packages/legion",
         project: "proj_test",
         payload: {
           type: "background_process.updated",
-          properties: { info: processInfo(id, parent, "session", 2), scope: "/tmp/opencode/packages/opencode" },
+          properties: { info: processInfo(id, parent, "session", 2), scope: "/tmp/opencode/packages/legion" },
         },
       } as unknown as GlobalEvent)
       await wait(() => sync.data.background_process[parent]?.some((item) => item.id === id))
@@ -219,18 +219,18 @@ describe("TUI sync event wire format", () => {
         processInfo("bgp_persistent", sessionID, "persistent", 1),
       ]) {
         emit({
-          directory: "/tmp/opencode/packages/opencode",
+          directory: "/tmp/opencode/packages/legion",
           project: "proj_test",
           payload: {
             type: "background_process.updated",
-            properties: { info, scope: "/tmp/opencode/packages/opencode" },
+            properties: { info, scope: "/tmp/opencode/packages/legion" },
           },
         } as unknown as GlobalEvent)
       }
       await wait(() => sync.data.background_process[sessionID]?.length === 2)
 
       emit({
-        directory: "/tmp/opencode/packages/opencode",
+        directory: "/tmp/opencode/packages/legion",
         project: "proj_test",
         payload: {
           type: "sync",
@@ -258,7 +258,7 @@ describe("TUI sync event wire format", () => {
 
     try {
       emit({
-        directory: "/tmp/opencode/packages/opencode",
+        directory: "/tmp/opencode/packages/legion",
         project: "proj_test",
         payload: {
           type: "sync",
@@ -288,7 +288,7 @@ describe("TUI sync event wire format", () => {
         },
       } as unknown as GlobalEvent)
       emit({
-        directory: "/tmp/opencode/packages/opencode",
+        directory: "/tmp/opencode/packages/legion",
         project: "proj_test",
         payload: {
           type: "sync",

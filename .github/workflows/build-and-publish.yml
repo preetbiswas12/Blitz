@@ -61,18 +61,18 @@ jobs:
 
       - name: Build all platforms
         run: |
-          cd packages/opencode
+          cd packages/legion
           bun run build
         env:
           KILO_VERSION: ${{ steps.version.outputs.version }}
           KILO_BUMP: ${{ inputs.bump || 'patch' }}
 
       - name: Remove source maps
-        run: find packages/opencode/dist -name "*.map" -delete
+        run: find packages/legion/dist -name "*.map" -delete
 
       - name: Print package sizes
         run: |
-          for dir in packages/opencode/dist/@legioncli/cli-*/; do
+          for dir in packages/legion/dist/@legioncli/cli-*/; do
             if [ -d "$dir" ]; then
               PKG_NAME=$(cat "$dir/package.json" | grep '"name"' | head -1 | sed 's/.*: *"//;s/".*//')
               SIZE=$(du -sh "$dir" | cut -f1)
@@ -90,7 +90,7 @@ jobs:
         run: npm install -g npm@latest
 
       - name: Publish platform packages
-        working-directory: packages/opencode
+        working-directory: packages/legion
         run: |
           for dir in dist/@legioncli/cli-*/; do
             if [ -d "$dir" ]; then
@@ -126,7 +126,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create and publish main package
-        working-directory: packages/opencode
+        working-directory: packages/legion
         run: |
           mkdir -p dist/@legioncli/cli
           cp -r bin dist/@legioncli/cli/bin

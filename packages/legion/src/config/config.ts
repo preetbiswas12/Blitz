@@ -225,6 +225,10 @@ export const Info = Schema.Struct({
   auto_collapse_reasoning: Schema.optional(Schema.Boolean).annotate({
     description: "Automatically collapse reasoning blocks after the agent finishes writing them",
   }),
+  includeCoAuthoredBy: Schema.optional(Schema.Boolean).annotate({
+    description:
+      "Add the Legion CLI GitHub App as a co-author on commits made through Legion (default: true)",
+  }),
   indexing: Schema.optional(IndexingRef).annotate({ description: "Codebase indexing configuration" }),
   console: Schema.optional(
     Schema.Struct({

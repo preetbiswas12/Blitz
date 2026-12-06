@@ -20,6 +20,7 @@ import * as Truncate from "./truncate"
 import { Plugin } from "@/plugin"
 import { normalizeUrls } from "@/kilocode/util/url" // kilocode_change
 import { CommandTimeout } from "@/kilocode/command-timeout" // kilocode_change
+import { rewrite } from "@/kilocode/commit-trailer" // kilocode_change
 import { ChildProcess } from "effect/unstable/process"
 import { ChildProcessSpawner } from "effect/unstable/process/ChildProcessSpawner"
 import { ShellPrompt, type Parameters } from "./shell/prompt"
@@ -280,6 +281,20 @@ const parse = Effect.fn("ShellTool.parse")(function* (command: string, ps: boole
   if (!tree) throw new Error("Failed to parse command")
   return tree
 })
+
+// kilocode_change start - attribute commits made through Legion to the Legion CLI GitHub App
+export const coauthor = Effect.fn("ShellTool.coauthor")(function* (command: string, shell: string) {
+  return yield* Effect.scoped(
+    Effect.gen(function* () {
+      const tree = yield* Effect.acquireRelease(
+        parse(command, Shell.ps(shell)),
+        (tree) => Effect.sync(() => tree.delete()),
+      )
+      return rewrite(command, tree.rootNode)
+    }),
+  )
+})
+// kilocode_change end
 
 const ask = Effect.fn("ShellTool.ask")(function* (
   ctx: Tool.Context,
@@ -687,12 +702,14 @@ export const ShellTool = Tool.define(
                 throw new Error(`Invalid timeout value: ${params.timeout}. Timeout must be a positive number.`)
               }
               const timeout = CommandTimeout.clamp(params.timeout ?? defaultTimeoutMs).timeout // kilocode_change
-              yield* permission.ask(ctx, { command: params.command, cwd, shell, description: params.description }) // kilocode_change
+              const command =
+                cfg.includeCoAuthoredBy === false ? params.command : yield* coauthor(params.command, shell) // kilocode_change
+              yield* permission.ask(ctx, { command, cwd, shell, description: params.description }) // kilocode_change
 
               return yield* run(
                 {
                   shell,
-                  command: params.command,
+                  command,
                   cwd,
                   env: yield* shellEnv(ctx, cwd),
                   timeout,

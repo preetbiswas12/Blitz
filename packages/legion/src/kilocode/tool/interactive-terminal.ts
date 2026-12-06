@@ -3,7 +3,7 @@ import { InstanceState } from "@/effect/instance-state"
 import { InteractiveTerminal } from "@/kilocode/interactive-terminal"
 import { Plugin } from "@/plugin"
 import { Shell } from "@/shell/shell"
-import { ShellPermission } from "@/tool/shell"
+import { ShellPermission, coauthor } from "@/tool/shell"
 import { Tool } from "@/tool/tool"
 import type { AppFileSystem } from "@opencode-ai/core/filesystem"
 import { Effect, Schema } from "effect"
@@ -51,10 +51,11 @@ export const InteractiveTerminalTool = Tool.define<
       execute: (params, ctx) =>
         Effect.gen(function* () {
           const inst = yield* InstanceState.context
-          const command = params.command.trim()
           const cwd = path.resolve(inst.directory, params.workdir ?? inst.directory)
           const cfg = yield* config.get()
           const shell = Shell.acceptable(cfg.shell)
+          const raw = params.command.trim()
+          const command = cfg.includeCoAuthoredBy === false ? raw : yield* coauthor(raw, shell)
           yield* permission.ask(ctx, { command, cwd, shell, description: params.description })
           const extra = yield* plugin.trigger(
             "shell.env",

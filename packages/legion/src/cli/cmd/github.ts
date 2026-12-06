@@ -35,6 +35,7 @@ import { Process } from "@/util/process"
 import { parseGitHubRemote } from "@/util/repository"
 import { Effect } from "effect"
 import { GitHubSecurity } from "@/kilocode/security/github" // kilocode_change
+import { TRAILER } from "@/kilocode/commit-trailer" // kilocode_change
 
 type GitHubAuthor = {
   login: string
@@ -524,8 +525,9 @@ export const GithubRunCommand = effectCmd({
       }
       const gitStatus = (args: string[]) => Effect.runPromise(gitSvc.run(args, { cwd: ctx.worktree }))
       const commitChanges = async (summary: string, actor?: string) => {
-        const args = ["commit", "-m", summary]
-        if (actor) args.push("-m", `Co-authored-by: ${actor} <${actor}@users.noreply.github.com>`)
+        const args = ["commit", "-m", summary] // kilocode_change
+        if (actor) args.push("--trailer", `Co-authored-by: ${actor} <${actor}@users.noreply.github.com>`) // kilocode_change
+        args.push("--trailer", TRAILER) // kilocode_change
         await gitRun(args)
       }
 

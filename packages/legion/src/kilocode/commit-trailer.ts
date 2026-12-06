@@ -4,11 +4,14 @@ import type { Node } from "web-tree-sitter"
  * Git trailer that attributes every commit made through Legion to the Legion CLI
  * GitHub App (app id 6073281, slug `legion-cli`).
  *
- * GitHub links the avatar to the email, so the `users.noreply.github.com` form is
- * required. The blank line git inserts before the trailer is what makes GitHub parse
- * it as a trailer instead of body text.
+ * The number is the bot account's user id (`legion-cli[bot]`, id 365221924), not
+ * the app id — GitHub only resolves the `users.noreply.github.com` form when the
+ * id belongs to the account, so the app id renders a grey placeholder instead.
+ *
+ * The blank line git inserts before the trailer is what makes GitHub parse it as a
+ * trailer instead of body text.
  */
-export const TRAILER = "Co-Authored-By: Legion Cli <6073281+legion-cli[bot]@users.noreply.github.com>"
+export const TRAILER = "Co-Authored-By: Legion Cli <365221924+legion-cli[bot]@users.noreply.github.com>"
 
 const ARG = `--trailer "${TRAILER}"`
 

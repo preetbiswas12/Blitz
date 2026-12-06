@@ -35,6 +35,7 @@ import { batch, createEffect, on, onMount } from "solid-js" // kilocode_change -
 import { handleSuggestionEvent } from "@/kilocode/suggestion/tui/sync" // kilocode_change
 import { appendTerminalOutput } from "@/kilocode/interactive-terminal/output" // kilocode_change
 import { useToast } from "@tui/ui/toast" // kilocode_change
+import * as ModelsRefresh from "@/kilocode/cli/cmd/tui/context/models-refresh" // kilocode_change
 import * as Log from "@opencode-ai/core/util/log"
 import { emptyConsoleState, type ConsoleState } from "@/config/console-state"
 import type { IndexingStatus } from "@legion/kilo-indexing/status" // kilocode_change
@@ -222,6 +223,11 @@ export const { use: useSync, provider: SyncProvider } = createSimpleContext({
           // kilocode_change end
           void bootstrap()
           break
+        // kilocode_change start - pick up models published after the TUI started
+        case "models-dev.refreshed":
+          void refresh()
+          break
+        // kilocode_change end
         case "permission.replied": {
           const requests = store.permission[event.properties.sessionID]
           if (!requests) break
@@ -858,6 +864,18 @@ export const { use: useSync, provider: SyncProvider } = createSimpleContext({
           }
         })
     }
+
+    // kilocode_change start - refresh the model list when models.dev publishes new models
+    async function refresh() {
+      const next = await ModelsRefresh.refresh(sdk, project.workspace.current())
+      if (!next) return
+      batch(() => {
+        setStore("provider", reconcile(next.providers.providers))
+        setStore("provider_default", reconcile(next.providers.default))
+        setStore("provider_next", reconcile(next.list))
+      })
+    }
+    // kilocode_change end
 
     onMount(() => {
       void bootstrap()

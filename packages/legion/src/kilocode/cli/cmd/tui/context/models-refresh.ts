@@ -5,6 +5,9 @@ type Sdk = ReturnType<typeof useSDK>
 
 const log = Log.create({ service: "models-refresh" })
 
+/** Matches ModelCache's TTL, so a poll always sees a freshly fetched catalog. */
+export const POLL_MS = 5 * 60 * 1000
+
 /**
  * Re-reads the provider catalog so models published after the TUI started show
  * up without a restart. Returns undefined when the refresh fails so the caller

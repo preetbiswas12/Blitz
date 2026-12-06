@@ -31,7 +31,7 @@ import { createSimpleContext } from "./helper"
 import type { Snapshot } from "@/snapshot"
 import { useExit } from "./exit"
 import { useArgs } from "./args"
-import { batch, createEffect, on, onMount } from "solid-js" // kilocode_change - add createEffect/on for workspace re-bootstrap
+import { batch, createEffect, on, onCleanup, onMount } from "solid-js" // kilocode_change - add createEffect/on for workspace re-bootstrap
 import { handleSuggestionEvent } from "@/kilocode/suggestion/tui/sync" // kilocode_change
 import { appendTerminalOutput } from "@/kilocode/interactive-terminal/output" // kilocode_change
 import { useToast } from "@tui/ui/toast" // kilocode_change
@@ -867,6 +867,7 @@ export const { use: useSync, provider: SyncProvider } = createSimpleContext({
 
     // kilocode_change start - refresh the model list when models.dev publishes new models
     async function refresh() {
+      if (store.status === "loading") return
       const next = await ModelsRefresh.refresh(sdk, project.workspace.current())
       if (!next) return
       batch(() => {
@@ -875,6 +876,11 @@ export const { use: useSync, provider: SyncProvider } = createSimpleContext({
         setStore("provider_next", reconcile(next.list))
       })
     }
+
+    // Providers outside the models.dev catalog (custom OpenAI-compatible
+    // endpoints) only refresh when ModelCache's TTL expires, so poll for those.
+    const poll = setInterval(() => void refresh(), ModelsRefresh.POLL_MS)
+    onCleanup(() => clearInterval(poll))
     // kilocode_change end
 
     onMount(() => {
